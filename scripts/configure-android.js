@@ -11,9 +11,20 @@ if (!fs.existsSync(RES_DIR)) {
   process.exit(0);
 }
 
-// 1. Set statusBar & primary colors to GO Red (#DC2626)
+// 1. Set App Name to "SNBT GO 2027 PRO" in strings.xml
 const valuesDir = path.join(RES_DIR, 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
+const stringsXml = `<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SNBT GO 2027 PRO</string>
+    <string name="title_activity_main">SNBT GO 2027 PRO</string>
+    <string name="package_name">id.steir.snbtgo2027</string>
+    <string name="custom_url_scheme">id.steir.snbtgo2027</string>
+</resources>
+`;
+fs.writeFileSync(path.join(valuesDir, 'strings.xml'), stringsXml, 'utf8');
+
+// 2. Set statusBar & primary colors to GO Red (#DC2626)
 const colorsXml = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#DC2626</color>
@@ -36,7 +47,55 @@ if (fs.existsSync(stylesPath)) {
   }
 }
 
-// 2. Generate crisp GO Expert PNG launcher icons across Android densities
+// 3. Adaptive Icon Vector Drawables (Android 8+ exact match to assets/icon.svg)
+const drawableDir = path.join(RES_DIR, 'drawable');
+const anydpiDir = path.join(RES_DIR, 'mipmap-anydpi-v26');
+fs.mkdirSync(drawableDir, { recursive: true });
+fs.mkdirSync(anydpiDir, { recursive: true });
+
+const bgDrawableXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#DC2626"
+        android:centerColor="#F97316"
+        android:endColor="#FACC15" />
+</shape>
+`;
+fs.writeFileSync(path.join(drawableDir, 'ic_launcher_background.xml'), bgDrawableXml, 'utf8');
+
+// Foreground inside 108dp adaptive icon viewport (safe center 66dp -> circle r=25, exact bolt path)
+const fgVectorXml = `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M57.71,32.95 L40.38,56.48 L52.76,56.48 L50.29,75.05 L67.62,51.52 L55.24,51.52 Z" />
+</vector>
+`;
+fs.writeFileSync(path.join(drawableDir, 'ic_launcher_foreground.xml'), fgVectorXml, 'utf8');
+const drawableV24Dir = path.join(RES_DIR, 'drawable-v24');
+if (fs.existsSync(drawableV24Dir)) {
+  fs.writeFileSync(path.join(drawableV24Dir, 'ic_launcher_foreground.xml'), fgVectorXml, 'utf8');
+}
+
+const adaptiveLauncherXml = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+</adaptive-icon>
+`;
+fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveLauncherXml, 'utf8');
+fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveLauncherXml, 'utf8');
+
+// 4. Generate exact PNG launcher icons (matches assets/icon.svg for Android 5-7 & legacy launchers)
 const crcTable = new Uint32Array(256);
 for (let n = 0; n < 256; n++) {
   let c = n;
@@ -56,19 +115,35 @@ function chunk(type, data) {
   crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
   return Buffer.concat([len, typeBuf, data, crcBuf]);
 }
+// Exact lightning bolt polygon in 128x128 viewBox from assets/icon.svg
+const BOLT_POLY = [
+  [70, 30], [42, 68], [62, 68], [58, 98], [86, 60], [66, 60]
+];
+function pointInPoly(px, py, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = ((yi > py) !== (yj > py)) &&
+      (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-9) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
 function makeGoIconPng(size, roundOnly) {
   const raw = Buffer.alloc(size * (1 + size * 4));
   const cx = size / 2;
   const cy = size / 2;
   const rOuter = size * 0.48;
-  const rInner = size * 0.34;
+  const rInner = size * (42 / 128);
   for (let y = 0; y < size; y++) {
     const rowStart = y * (1 + size * 4);
     raw[rowStart] = 0;
-    const t = y / size;
-    const bgR = Math.round(t < 0.5 ? 220 + (249 - 220) * (t * 2) : 249 + (250 - 249) * ((t - 0.5) * 2));
-    const bgG = Math.round(t < 0.5 ? 38 + (115 - 38) * (t * 2) : 115 + (204 - 115) * ((t - 0.5) * 2));
-    const bgB = Math.round(t < 0.5 ? 38 + (22 - 38) * (t * 2) : 22 + (21 - 22) * ((t - 0.5) * 2));
+    const t = y / Math.max(1, size - 1);
+    const bgR = Math.round(t < 0.55 ? 220 + (249 - 220) * (t / 0.55) : 249 + (250 - 249) * ((t - 0.55) / 0.45));
+    const bgG = Math.round(t < 0.55 ? 38 + (115 - 38) * (t / 0.55) : 115 + (204 - 115) * ((t - 0.55) / 0.45));
+    const bgB = Math.round(t < 0.55 ? 38 + (22 - 38) * (t / 0.55) : 22 + (21 - 22) * ((t - 0.55) / 0.45));
+    const vy = (y / size) * 128;
     for (let x = 0; x < size; x++) {
       const idx = rowStart + 1 + x * 4;
       const dist = Math.hypot(x - cx, y - cy);
@@ -78,11 +153,11 @@ function makeGoIconPng(size, roundOnly) {
       }
       let r = bgR, g = bgG, b = bgB;
       if (dist <= rInner) {
-        r = 255; g = 255; b = 255;
-        const nx = (x - cx) / rInner;
-        const ny = (y - cy) / rInner;
-        if (Math.abs(nx + ny * 0.35) < 0.16 && Math.abs(ny) < 0.52) {
+        const vx = (x / size) * 128;
+        if (pointInPoly(vx, vy, BOLT_POLY)) {
           r = 220; g = 38; b = 38;
+        } else {
+          r = 255; g = 255; b = 255;
         }
       }
       raw[idx] = r; raw[idx + 1] = g; raw[idx + 2] = b; raw[idx + 3] = 255;
@@ -119,5 +194,5 @@ for (const [folder, px] of densities) {
   }
 }
 
-console.log('[OK] Warna status bar (#DC2626) & ikon launcher Android selesai dikonfigurasi.');
-try { require("fs").unlinkSync("android/app/src/main/res/values/ic_launcher_background.xml"); } catch (e) {}
+console.log('[OK] Nama aplikasi (SNBT GO 2027 PRO), status bar (#DC2626), & ikon petir Android selesai dikonfigurasi.');
+try { fs.unlinkSync(path.join(valuesDir, 'ic_launcher_background.xml')); } catch (e) {}
