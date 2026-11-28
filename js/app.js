@@ -773,7 +773,7 @@
       if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
         if (window.caches && typeof window.caches.keys === 'function') {
           window.caches.keys().then((keys) => {
-            keys.filter((k) => k !== 'snbt-go-pro-v21').forEach((k) => window.caches.delete(k));
+            keys.filter((k) => k !== 'snbt-go-pro-v22').forEach((k) => window.caches.delete(k));
           }).catch(() => {});
         }
       }

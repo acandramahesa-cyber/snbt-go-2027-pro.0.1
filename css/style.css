@@ -71,15 +71,15 @@ html, body {
   min-height: 100%;
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 88% 8%, var(--bg-mesh-1) 0%, transparent 42%),
-    radial-gradient(circle at 12% 45%, var(--bg-mesh-2) 0%, transparent 48%),
-    radial-gradient(circle at 80% 88%, rgba(249, 115, 22, 0.09) 0%, transparent 45%);
-  background-attachment: fixed;
+    radial-gradient(circle at 88% 4%, var(--bg-mesh-1) 0%, transparent 40%),
+    radial-gradient(circle at 12% 35%, var(--bg-mesh-2) 0%, transparent 46%),
+    radial-gradient(circle at 80% 78%, rgba(249, 115, 22, 0.09) 0%, transparent 45%);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
 }
 
 .font-num {
@@ -142,15 +142,14 @@ html, body {
    FROSTED GLASS BENTO CARDS & HEADERS
    ========================================================================== */
 .bento-card {
-  background: var(--card-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--glass-border);
   outline: 1px solid var(--subtle-stroke);
   border-radius: var(--radius-card);
   padding: 18px;
-  box-shadow: var(--shadow-bento);
+  box-shadow: 0 8px 20px -8px rgba(234, 88, 12, 0.08), 0 1px 3px rgba(24, 24, 27, 0.04);
   margin-bottom: 14px;
+  contain: layout style;
 }
 
 .page-head {
@@ -2184,20 +2183,18 @@ html, body {
   gap: 13px;
   text-align: left;
   padding: 10px 18px 10px 11px;
-  background: var(--glass-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #FFFFFF;
   border: 1.5px solid rgba(255, 255, 255, 0.96);
-  outline: 1px solid rgba(234, 88, 12, 0.14);
+  outline: 1px solid rgba(234, 88, 12, 0.15);
   border-radius: 999px;
-  box-shadow: 0 8px 20px -10px rgba(234, 88, 12, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  box-shadow: 0 6px 14px -8px rgba(234, 88, 12, 0.12);
   font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.38;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .quiz-opt:hover:not(:disabled),
@@ -2332,17 +2329,17 @@ html, body {
   max-width: 480px;
   height: 66px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.98);
-  outline: 1px solid rgba(234, 88, 12, 0.14);
+  outline: 1px solid rgba(234, 88, 12, 0.15);
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: space-around;
   padding: 0 10px;
-  box-shadow: 0 16px 36px -10px rgba(120, 53, 15, 0.18);
+  box-shadow: 0 12px 28px -10px rgba(120, 53, 15, 0.18);
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .bnav-btn {
@@ -2467,9 +2464,7 @@ html, body {
   z-index: 65;
   max-width: 640px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.97);
   border: 1.5px solid var(--orange-500);
   border-radius: 22px;
   padding: 10px 14px;
@@ -2479,6 +2474,7 @@ html, body {
   gap: 10px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-elevated);
+  transform: translateZ(0);
 }
 
 .gospeak-bar-left {
@@ -2564,9 +2560,7 @@ html, body {
   z-index: 54;
   max-width: 480px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.98);
   outline: 1px solid rgba(234, 88, 12, 0.16);
   border-radius: 22px;
@@ -2576,8 +2570,10 @@ html, body {
   flex-direction: column;
   gap: 7px;
   cursor: pointer;
-  box-shadow: 0 12px 28px -8px rgba(120, 53, 15, 0.14);
-  transition: outline-color 0.15s ease, background 0.15s ease;
+  box-shadow: 0 10px 24px -8px rgba(120, 53, 15, 0.14);
+  transition: outline-color 0.15s ease;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .music-mini-player.is-playing {
@@ -4222,9 +4218,7 @@ html, body {
   padding: 6px 14px 6px 7px;
   border-radius: 999px;
   border: 1.5px solid rgba(249, 115, 22, 0.45);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.97);
   color: var(--red-600);
   font-family: var(--font-ui);
   font-size: 0.8rem;
@@ -4232,6 +4226,13 @@ html, body {
   cursor: pointer;
   box-shadow: var(--shadow-elevated);
   transition: transform 0.15s ease;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Matikan animasi SVG kontinyu pada ikon mini FAB agar scroll HP 60fps */
+.ai-fab-mascot * {
+  animation: none !important;
 }
 
 .contextual-ai-fab:hover {
@@ -4892,5 +4893,20 @@ html, body {
   .bottom-nav {
     max-width: 480px;
     bottom: 14px;
+  }
+}
+
+/* Aktifkan frosted backdrop blur hanya pada perangkat desktop bertenaga tinggi */
+@media (hover: hover) and (min-width: 760px) {
+  .bento-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .bottom-nav,
+  .music-mini-player {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 }
