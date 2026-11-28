@@ -1,0 +1,13 @@
+{
+  "appId": "id.steir.snbtgo2027",
+  "appName": "SNBT GO 2027 PRO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#FAFAFA",
+    "allowMixedContent": true
+  }
+}

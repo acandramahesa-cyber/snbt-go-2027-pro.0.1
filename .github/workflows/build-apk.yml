@@ -1,0 +1,76 @@
+name: Build Android APK (SNBT GO 2027 PRO)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & Sync Capacitor
+        run: |
+          npm install --legacy-peer-deps
+          npm run android:prep
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Build APK (Debug)
+        run: |
+          cd android
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+      - name: Rename output APK & Check Size
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk SNBT-GO-2027-PRO.apk
+          ls -lh SNBT-GO-2027-PRO.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SNBT-GO-2027-PRO-APK
+          path: SNBT-GO-2027-PRO.apk
+          retention-days: 30
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "SNBT GO 2027 PRO - Versi Terbaru"
+          body: |
+            Aplikasi belajar UTBK/SNBT 2027 PRO (1.000 Soal, 30 Bab Materi Pemula, Flashcard 3D, Mode Drilling, AI Mentor 3 Mode, Pemutar Musik, & Mini-Games Arena — 100% client-side).
+            Ketuk file **SNBT-GO-2027-PRO.apk** di bawah ini untuk langsung mengunduh dan memasang di Android.
+          files: SNBT-GO-2027-PRO.apk
+          overwrite_files: true
+          make_latest: 'true'

@@ -1,0 +1,30 @@
+{
+  "name": "SNBT GO 2027 PRO",
+  "short_name": "SNBT GO PRO",
+  "description": "Aplikasi belajar SNBT 2027 100% client-side dengan AI Mentor 3 Mode, Avatar 2D Reaktif, Suara Dua Arah, Pomodoro, dan Bank Soal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#DC2626",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

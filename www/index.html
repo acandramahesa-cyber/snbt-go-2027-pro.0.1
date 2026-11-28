@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#DC2626">
+  <meta name="description" content="SNBT GO 2027 PRO — Aplikasi belajar SNBT 100% client-side dengan AI Mentor 3 Mode, Avatar 2D Reaktif, Suara Dua Arah, dan Bank Soal.">
+  <title>SNBT GO 2027 PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2027pro21">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER TIMER AKTIF JADWAL BELAJAR OTOMATIS (Sticky saat mode berjalan) -->
+    <aside id="scheduled-active-header" class="scheduled-active-header hidden" aria-live="polite">
+      <div class="sch-hdr-top">
+        <div class="sch-hdr-left">
+          <span class="sch-live-pill">
+            <svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            BELAJAR TERJADWAL AKTIF
+          </span>
+          <div class="sch-hdr-info" id="sch-active-block-info">Blok 1/7: PK (07:00–08:00) • Soal 0/10</div>
+          <div class="sch-hdr-next" id="sch-active-next-info">Berikutnya: PPU • 10 Soal</div>
+        </div>
+        <div class="sch-hdr-clock-wrap">
+          <div class="sch-hdr-clock font-num" id="sch-active-timer">60:00</div>
+          <div class="sch-hdr-controls">
+            <button type="button" class="btn-chip" id="btn-sch-pause">Jeda</button>
+            <button type="button" class="btn-chip active-gold" id="btn-sch-next-block">Lanjut Blok &rarr;</button>
+            <button type="button" class="btn-chip btn-danger-soft" id="btn-sch-stop">Stop</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress-track sch-hdr-track">
+        <div class="progress-fill-amber" id="sch-active-bar-fill" style="width: 0%"></div>
+      </div>
+      <div id="sch-early-finish-note" class="sch-early-note hidden">
+        Target soal blok ini selesai! Pelajari pembahasan sambil menunggu timer habis, atau klik <strong>Lanjut Blok</strong>.
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         TAB 1: MARKAS (DASHBOARD UTAMA EDITORIAL GLASS)
+         =================================================================== -->
+    <main id="view-home" class="app-view active">
+      <!-- HERO BENTO HEADER -->
+      <section class="hero-bento">
+        <div class="hero-top-row">
+          <div class="hero-profile">
+            <button type="button" class="hero-avatar" id="hero-avatar-display" data-view="profil" aria-label="Buka Profil">
+              <svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M32 6C24 16 16 23 16 35C16 44 23 50 32 50C41 50 48 44 48 35C48 25 41 18 37 13C36 18 33 20 32 6Z" fill="#F97316" stroke="#9A3412" stroke-width="2.2"/><path d="M32 16C27 23 22 28 22 36C22 42 26 46 32 46C38 46 42 42 42 36C42 29 37 24 32 16Z" fill="#FACC15"/><circle cx="27" cy="34" r="4.2" fill="#FEF08A" stroke="#7C2D12" stroke-width="1.8"/><circle cx="37" cy="34" r="4.2" fill="#FEF08A" stroke="#7C2D12" stroke-width="1.8"/><path d="M14 48L20 42H44L50 48L44 58H20L14 48Z" fill="#B91C1C" stroke="#450A0A" stroke-width="2"/><circle cx="32" cy="44" r="3.5" fill="#F59E0B" stroke="#450A0A" stroke-width="1.5"/></svg>
+            </button>
+            <div>
+              <div class="brand-kicker">SNBT GO 2027 PRO</div>
+              <h1 class="hero-greeting" id="hero-greeting">Halo, Pejuang!</h1>
+              <div class="hero-badges">
+                <span class="badge-status" id="hero-status-badge">Pejuang SNBT 2027</span>
+                <span class="badge-streak font-num" id="hero-streak-pill">0 Hari Streak</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-header-pill" id="btn-manual-log">+ Log Jam</button>
+          </div>
+        </div>
+
+        <!-- Target Capsule + Live Countdown + Daily Progress -->
+        <div class="target-capsule">
+          <div class="capsule-top">
+            <div class="capsule-goal">
+              <span class="goal-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#EA580C"/></svg>
+              </span>
+              <div>
+                <div class="goal-label">Target Impian: <strong id="hero-target-text">Atur Kampus &amp; Jurusan</strong></div>
+                <div class="goal-sub" id="hero-countdown-sub">-- minggu lagi menuju SNBT 2027</div>
+              </div>
+            </div>
+            <div class="countdown-pill font-num" id="hero-countdown-pill">H--- UTBK</div>
+          </div>
+
+          <div class="capsule-daily">
+            <div class="daily-head">
+              <span class="daily-label">Target Belajar Harian: <strong class="font-num" id="daily-hours-big">0j 00m / 6–8 Jam</strong></span>
+              <span class="daily-pct-badge font-num" id="daily-percent">0%</span>
+            </div>
+            <div class="progress-track daily-track">
+              <div class="progress-fill-grad" id="daily-progress-fill" style="width: 0%"></div>
+              <div class="daily-min-marker" id="daily-min-marker" title="Target Minimal"></div>
+            </div>
+            <div class="daily-foot" id="daily-split-meta">Berat 0m &bull; Ringan 0m &bull; 0 sesi Pomodoro</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEO-BENTO DASHBOARD GRID -->
+      <div class="dashboard-grid">
+        <!-- QUICK AI MENTOR BANNER -->
+        <section class="bento-card bento-mentor-cta">
+          <div class="cta-mentor-left">
+            <span class="cta-mentor-badge">AI MENTOR 3 MODE</span>
+            <h2 class="card-title">Butuh Teman Belajar atau Mau Ditagih Target?</h2>
+            <p class="card-sub">Ngobrol suara dua arah bareng Mode Selaw, Keras, atau Lantam pakai API Key Gemini milikmu.</p>
+          </div>
+          <button type="button" class="btn-primary-grad" data-view="mentor">Buka AI Mentor &rarr;</button>
+        </section>
+
+        <!-- CAPAIAN SKOR & TOTAL PENGERJAAN SOAL -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Capaian Skor &amp; Pengerjaan Soal</h2>
+              <p class="card-sub">Pantau volume latihan &amp; akurasi keseluruhan</p>
+            </div>
+            <button type="button" class="btn-primary-grad btn-sm" id="btn-open-practice-modal">+ Catat Soal</button>
+          </div>
+
+          <div class="metric-block">
+            <div class="metric-row">
+              <span class="metric-label">Total Soal Dikerjakan</span>
+              <span class="metric-val font-num" id="score-total-text">0 / 12.000 Soal</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-grad" id="score-total-bar" style="width: 0%"></div>
+            </div>
+            <div class="metric-foot">
+              <span>Target jangka panjang SNBT 2027</span>
+              <strong class="font-num" id="score-total-pct">0.0%</strong>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <div class="metric-row">
+              <span class="metric-label">Akurasi Keseluruhan (Benar vs Salah)</span>
+            </div>
+            <div class="split-bar-track">
+              <div class="split-bar-green" id="acc-bar-correct" style="width: 50%"></div>
+              <div class="split-bar-red" id="acc-bar-wrong" style="width: 50%"></div>
+            </div>
+            <div class="split-labels">
+              <span class="txt-green font-num" id="acc-correct-text">Benar: 0 (0%)</span>
+              <span class="txt-red font-num" id="acc-wrong-text">Salah: 0 (0%)</span>
+            </div>
+            <div class="muted hidden" id="acc-empty-note" style="margin-top:4px;">Belum ada data soal tercatat. Mulai latihan di Arena atau klik "+ Catat Soal".</div>
+          </div>
+        </section>
+
+        <!-- SUBTES YANG DIKERJAKAN -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Subtes yang Dikerjakan</h2>
+              <p class="card-sub">Klik subtes untuk langsung berlatih</p>
+            </div>
+            <select id="subtes-period-filter" class="bento-select-sm" aria-label="Filter Waktu Subtes">
+              <option value="daily">Harian</option>
+              <option value="weekly">Mingguan</option>
+              <option value="all">Semua</option>
+            </select>
+          </div>
+
+          <div id="subtes-list" class="subtes-list"></div>
+
+          <button type="button" class="btn-expand" id="btn-subtes-expand">Lihat Semua (7)</button>
+        </section>
+
+        <!-- GRAFIK PROGRESS BELAJAR MINGGUAN -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Progress Belajar Mingguan</h2>
+              <p class="card-sub">Rekap pengerjaan soal Minggu s.d. Sabtu</p>
+            </div>
+          </div>
+
+          <div class="svg-chart-wrap">
+            <svg id="weekly-curve-svg" viewBox="0 0 420 190" role="img" aria-label="Grafik Kurva Progress Belajar Mingguan"></svg>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot-amber"></span> <span id="legend-target-val">Target Harian (50 soal)</span></span>
+            <span class="legend-item"><span class="dot-red"></span> Pengerjaan Soal</span>
+            <span class="legend-item"><span class="dot-green"></span> Jumlah Benar</span>
+          </div>
+        </section>
+
+        <!-- AKSES CEPAT BENTO -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Akses Cepat Markas</h2>
+              <p class="card-sub">Alat fokus dan latihan siap pakai 100% offline</p>
+            </div>
+          </div>
+
+          <div class="quick-bento-grid">
+            <button type="button" class="quick-tile" data-view="belajar">
+              <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+              <span class="tile-name">Mode Belajar</span>
+              <span class="tile-sub font-num" id="home-bank-mastery-badge">30 Bab • 1.000 Soal</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="drilling">
+              <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+              <span class="tile-name">Drilling Santai</span>
+              <span class="tile-sub">10 Soal • No Timer</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="flashcard">
+              <span class="tile-icon bg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="16" rx="2.5"/><path d="M9 2h9a2.5 2.5 0 0 1 2.5 2.5V17"/></svg></span>
+              <span class="tile-name">Flashcard 3D</span>
+              <span class="tile-sub font-num" id="home-fc-badge">0/1000 Hafal</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="pomodoro">
+              <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg></span>
+              <span class="tile-name">Pomodoro 25/5</span>
+              <span class="tile-sub font-num" id="drawer-pomo-status">25/5m</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="quiz">
+              <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="tile-name">Latihan Subtes</span>
+              <span class="tile-sub">Pace UTBK</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="formulas">
+              <span class="tile-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
+              <span class="tile-name">Rumus Cepat</span>
+              <span class="tile-sub" id="drawer-formula-count">16 kartu</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="schedule">
+              <span class="tile-icon bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span class="tile-name">Jadwal Auto</span>
+              <span class="tile-sub" id="drawer-schedule-sub">Auto-Shift</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="errorlog">
+              <span class="tile-icon bg-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg></span>
+              <span class="tile-name">Error Log</span>
+              <span class="tile-sub" id="drawer-error-count">0 pending</span>
+            </button>
+
+            <button type="button" class="quick-tile" data-view="speeddrill">
+              <span class="tile-icon bg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="tile-name">Hitung Cepat</span>
+              <span class="tile-sub">Sprint 60 dtk</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB 2: AI MENTOR (AVATAR 2D REAKTIF + 3 MODE + BYOK + VOICE CHAT)
+         =================================================================== -->
+    <section id="view-mentor" class="app-view">
+      <div class="page-head">
+        <div>
+          <span class="section-kicker">GEMINI BYOK • SUARA DUA ARAH</span>
+          <h2 class="page-title">AI Mentor SNBT</h2>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn-chip" id="btn-mentor-autospeak">Auto-Suara: ON</button>
+          <button type="button" class="btn-chip" id="btn-toggle-mentor-byok">
+            <svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            API Key
+          </button>
+        </div>
+      </div>
+
+      <!-- KARTU AVATAR 2D REAKTIF & PEMILIH 3 MODE -->
+      <div class="bento-card mentor-hero-card">
+        <div class="mentor-stage-row">
+          <div id="mentor-avatar-stage" class="mentor-avatar-stage" aria-live="polite"></div>
+          <div class="mentor-stage-info">
+            <div class="mentor-status-row">
+              <span id="mentor-emotion-pill" class="mentor-emotion-pill emo-selaw">Santai &amp; Ramah</span>
+              <span id="mentor-model-badge" class="mentor-model-badge">API Key belum diatur</span>
+            </div>
+            <div class="mentor-mode-switcher" role="group" aria-label="Pilih Mode AI Mentor">
+              <button type="button" class="mode-btn js-mentor-mode active" data-mode="selaw">
+                <span class="mode-title">SELAW</span>
+                <span class="mode-sub">Santai</span>
+              </button>
+              <button type="button" class="mode-btn js-mentor-mode" data-mode="keras">
+                <span class="mode-title">KERAS</span>
+                <span class="mode-sub">Bootcamp</span>
+              </button>
+              <button type="button" class="mode-btn js-mentor-mode" data-mode="lantam">
+                <span class="mode-title">LANTAM</span>
+                <span class="mode-sub">Sarkas</span>
+              </button>
+            </div>
+            <p class="mentor-mode-desc" id="mentor-mode-desc">SELAW: Kakak tingkat santai, suka bercanda &amp; pakai analogi akrab.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL BYOK CEPAT (COLLAPSIBLE) -->
+      <div id="mentor-byok-panel" class="bento-card byok-card hidden">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Pengaturan Gemini API Key (BYOK)</h3>
+            <p class="card-sub">Disimpan 100% lokal di perangkatmu (localStorage).</p>
+          </div>
+        </div>
+
+        <form id="mentor-byok-form" class="stack-form">
+          <div class="form-field">
+            <label for="mentor-provider">Mode Routing AI (3-Tier Fallback)</label>
+            <select id="mentor-provider" class="bento-input">
+              <option value="auto_3tier">Auto 3-Tier: Gemini &rarr; 9Router &rarr; Offline (Rekomendasi)</option>
+              <option value="gemini">Google Gemini &rarr; Offline</option>
+              <option value="9router">Langsung 9Router &rarr; Offline</option>
+              <option value="openrouter">OpenRouter &rarr; Offline</option>
+              <option value="offline">Mode Cadangan Offline (100% Lokal)</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="mentor-key-wrap">
+            <label for="mentor-api-key" id="mentor-api-key-label">Tier 1 — Gemini API Key</label>
+            <div class="input-with-btn">
+              <input type="password" id="mentor-api-key" class="bento-input" placeholder="Tempel AIzaSy... milikmu" autocomplete="off">
+              <button type="button" class="btn-chip" id="mentor-toggle-key">Lihat</button>
+            </div>
+          </div>
+
+          <div class="form-grid" id="mentor-model-wrap">
+            <div class="form-field">
+              <label for="mentor-preset-model">Preset Model Tier 1</label>
+              <select id="mentor-preset-model" class="bento-input">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash - Cepat &amp; Reaktif</option>
+                <option value="gemini-3.8-pro">Gemini 3.8 Pro - Penalaran Soal Sulit</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="mentor-custom-model">Custom Model ID (Opsional)</label>
+              <input type="text" id="mentor-custom-model" class="bento-input" placeholder="Kosongkan untuk pakai preset">
+            </div>
+          </div>
+
+          <div id="mentor-9router-wrap" class="stack-form" style="padding:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--orange-600);">TIER 2 — CADANGAN 9ROUTER (Otomatis dipakai saat Gemini penuh)</div>
+            <div class="form-field">
+              <label for="mentor-9r-key">9Router API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="mentor-9r-key" class="bento-input" placeholder="Tempel sk-... dari dashboard 9Router" autocomplete="off">
+                <button type="button" class="btn-chip" id="mentor-toggle-9r-key">Lihat</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="mentor-9r-url">Base URL 9Router</label>
+                <input type="text" id="mentor-9r-url" class="bento-input" placeholder="http://localhost:20128/v1">
+              </div>
+              <div class="form-field">
+                <label for="mentor-9r-model">Model / Combo ID 9Router</label>
+                <div class="input-with-btn">
+                  <input type="text" id="mentor-9r-model" list="nine-router-models-list" class="bento-input" placeholder="auto (otomatis pilih combo aktif)">
+                  <button type="button" class="btn-chip" id="mentor-9r-refresh" title="Muat daftar combo &amp; model dari 9Router">Muat Model</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox-inline" style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:600;color:var(--ink-secondary);cursor:pointer;">
+            <input type="checkbox" id="mentor-offline-fallback" checked>
+            Tier 3: Otomatis pindah ke Mode Cadangan Offline jika Gemini &amp; 9Router penuh/offline
+          </label>
+
+          <!-- PENGATURAN SUARA ELEVENLABS (OPSIONAL + SMART FALLBACK) -->
+          <div class="stack-form" style="padding:12px;background:var(--orange-50);border:1px solid #FED7AA;border-radius:14px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--red-600);">PENGATURAN SUARA ELEVENLABS (OPSIONAL — OTOMATIS FALLBACK KE TTS OFFLINE)</div>
+            <div class="form-field">
+              <label for="mentor-el-key">ElevenLabs API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="mentor-el-key" class="bento-input" placeholder="Kosongkan jika pakai TTS bawaan, atau tempel sk_..." autocomplete="off">
+                <button type="button" class="btn-chip" id="mentor-toggle-el-key">Lihat</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="mentor-el-model">Model Suara ElevenLabs</label>
+                <select id="mentor-el-model" class="bento-input">
+                  <option value="eleven_flash_v2_5">eleven_flash_v2_5 (Super Cepat &amp; Hemat Kuota)</option>
+                  <option value="eleven_multilingual_v2">eleven_multilingual_v2 (Intonasi Ultra Natural)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="mentor-el-voice">Voice ID Avatar (Default: TrU3igk19A4aIUi2GAA2)</label>
+                <input type="text" id="mentor-el-voice" class="bento-input" placeholder="TrU3igk19A4aIUi2GAA2" value="TrU3igk19A4aIUi2GAA2">
+                <div class="voice-preset-bar">
+                  <button type="button" class="btn-chip active-gold js-el-voice-preset" data-voice-id="TrU3igk19A4aIUi2GAA2" data-voice-name="Avatar Utama (TrU3igk...)">Avatar Utama</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="EXAVITQu4vr4xnSDxMaL" data-voice-name="Bella (Premade)">Bella</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="pNInz6obpgDQGcFmaJgB" data-voice-name="Adam (Premade)">Adam</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="21m00Tcm4TlvDq8ikWAM" data-voice-name="Rachel (Premade)">Rachel</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary btn-sm" id="mentor-test-el">Tes Suara Avatar (ElevenLabs / TTS)</button>
+            </div>
+          </div>
+
+          <div class="byok-actions">
+            <button type="submit" class="btn-primary-grad">Simpan Pengaturan AI</button>
+            <button type="button" class="btn-secondary" id="mentor-test-ai">Tes Koneksi &amp; Suara</button>
+          </div>
+          <div id="mentor-test-status" class="ai-test-status"></div>
+        </form>
+
+        <div class="byok-guide">
+          <div class="byok-guide-title">Alur 3-Tier Anti-Lonjakan:</div>
+          <ol>
+            <li><strong>Tier 1 (Google Gemini):</strong> Ambil kunci gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.</li>
+            <li><strong>Tier 2 (9Router):</strong> Masukkan API Key 9Router + Base URL (default <code>http://localhost:20128/v1</code> atau URL server 9Router kamu) &amp; nama model/combo.</li>
+            <li><strong>Tier 3 (Offline):</strong> Jika keduanya sibuk/offline, Mentor Lokal otomatis menjawab &amp; tetap mendukung 3 mode + Pemicu Ciut.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- AREA CHAT AI MENTOR -->
+      <div class="bento-card mentor-chat-card">
+        <div class="chat-card-head">
+          <span class="card-tag">RUANG DISKUSI AI MENTOR</span>
+          <button type="button" class="btn-chip btn-danger-soft" id="btn-mentor-clear">Hapus Chat</button>
+        </div>
+
+        <div id="mentor-chat-list" class="mentor-chat-list" aria-live="polite"></div>
+
+        <div id="mentor-mic-status" class="mic-status hidden">Mendengarkan... silakan bicara sekarang.</div>
+
+        <form id="mentor-chat-form" class="mentor-composer">
+          <button type="button" class="btn-mic" id="btn-mentor-mic" aria-label="Bicara lewat Mikrofon" title="Bicara langsung (Voice Input)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+          <input type="text" id="mentor-chat-input" class="bento-input mentor-input" placeholder="Tanya soal SNBT atau coba bentak AI kalau galak..." autocomplete="off">
+          <button type="submit" class="btn-primary-grad" id="btn-mentor-send">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: ARENA (LATIHAN SOAL UTBK & MINI-GAMES SOLO POMODORO)
+         =================================================================== -->
+    <section id="view-arena" class="app-view">
+      <div class="page-head">
+        <div>
+          <span class="section-kicker">TEMPA SKILL &amp; REFRESH OTAK</span>
+          <h2 class="page-title">Arena Latihan &amp; Mini-Games</h2>
+        </div>
+      </div>
+
+      <!-- MINI-GAMES SOLO JEDA POMODORO -->
+      <div class="arena-section-head">
+        <span class="card-tag">MINI-GAMES JEDA POMODORO (SOLO • REKOR LOKAL)</span>
+      </div>
+      <div class="hub-grid" style="margin-bottom: 18px;">
+        <button type="button" class="bento-card hub-card game-hub-card" data-view="meteor">
+          <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="5"/><path d="M12.5 11.5L21 3"/><path d="M15 4L20 9"/><path d="M6 10L11 5"/></svg></span>
+          <div class="game-hub-body">
+            <div class="game-hub-top">
+              <h3>Math Meteor</h3>
+              <span class="record-pill font-num" id="arena-meteor-best">Rekor: 0 pts</span>
+            </div>
+            <p class="card-sub">Tembak meteor hitung cepat kuantitatif sebelum menyentuh markas! Sistem Combo + SFX sintetis.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card game-hub-card" data-view="sinonim">
+          <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" y1="14" x2="9" y2="18"/><line x1="7" y1="17" x2="4" y2="20"/></svg></span>
+          <div class="game-hub-body">
+            <div class="game-hub-top">
+              <h3>Duel Sinonim &amp; Analogi KBBI</h3>
+              <span class="record-pill font-num" id="arena-sinonim-best">Rekor: 0 pts</span>
+            </div>
+            <p class="card-sub">Sprint 30 detik menebak padanan kata baku KBBI &amp; analogi verbal khas UTBK + reaksi AI Mentor!</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- MENU LATIHAN SOAL & FOKUS UTBK -->
+      <div class="arena-section-head">
+        <span class="card-tag">KURIKULUM BELAJAR &amp; BANK 1.000 SOAL SNBT</span>
+      </div>
+      <div class="hub-grid" style="margin-bottom: 18px;">
+        <button type="button" class="bento-card hub-card game-hub-card highlight-hub-card" data-view="belajar">
+          <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+          <div class="game-hub-body">
+            <div class="game-hub-top">
+              <h3>Mode Belajar Terstruktur (Materi &rarr; Latsol)</h3>
+              <span class="record-pill font-num" id="arena-belajar-badge">0 / 1000 Dikuasai</span>
+            </div>
+            <p class="card-sub">Pelajari 30 Bab lintas 7 Subtes: Konsep Inti, Rumus Sakti &amp; Trik Cepat, Contoh Soal, lalu Latsol Bab dengan koreksi instan + AI Bubble!</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card game-hub-card highlight-hub-card" data-view="drilling">
+          <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+          <div class="game-hub-body">
+            <div class="game-hub-top">
+              <h3>Mode Drilling (10 Soal Santai - Tanpa Timer)</h3>
+              <span class="record-pill font-num">Tanpa Waktu</span>
+            </div>
+            <p class="card-sub">Fokus ketelitian &amp; konsep (per subtes atau campuran 7 subtes). Prioritas soal belum dikuasai + Kartu Rapor Drilling interaktif!</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card game-hub-card highlight-hub-card" data-view="flashcard">
+          <span class="tile-icon bg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="16" rx="2.5"/><path d="M9 2h9a2.5 2.5 0 0 1 2.5 2.5V17"/></svg></span>
+          <div class="game-hub-body">
+            <div class="game-hub-top">
+              <h3>Flashcard 3D Flip SNBT</h3>
+              <span class="record-pill font-num" id="arena-fc-badge">0/1000 Hafal</span>
+            </div>
+            <p class="card-sub">Latih hafalan konsep &amp; soal dengan kartu 3D berputar 180°, target harian, 4 mode belajar, dan analisis kemampuan lokal!</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="arena-section-head">
+        <span class="card-tag">LATIHAN PACE UTBK &amp; ALAT FOKUS</span>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="bento-card hub-card" data-view="quiz">
+          <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <div>
+            <h3>Latihan Soal Subtes (Pace UTBK)</h3>
+            <p class="card-sub">Drill berbatas waktu 45–90 dtk/soal lengkap dengan Tips Langkah Pertama &amp; GOSpeak.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" data-view="speeddrill">
+          <span class="tile-icon bg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <div>
+            <h3>Hitung Cepat 60 Detik</h3>
+            <p class="card-sub">Latih kecepatan berhitung &amp; ketelitian Pauli / Kuantitatif untuk menaklukkan PK &amp; PM.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" data-view="pomodoro">
+          <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg></span>
+          <div>
+            <h3>Smart Pomodoro 25/5</h3>
+            <p class="card-sub">Timer fokus dengan subject rotator otomatis Berat &harr; Ringan untuk cegah burnout.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" data-view="schedule">
+          <span class="tile-icon bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+          <div>
+            <h3>Jadwal Belajar Otomatis</h3>
+            <p class="card-sub">Auto-shift time-blocking harian yang otomatis pindah blok subtes saat waktu habis.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" data-view="formulas">
+          <span class="tile-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
+          <div>
+            <h3>Carousel Rumus Cepat</h3>
+            <p class="card-sub">16 kartu rumus penting Kuadrat, Geometri, Deret, &amp; Trigonometri siap pin.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" data-view="errorlog">
+          <span class="tile-icon bg-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg></span>
+          <div>
+            <h3>Error Log &amp; Review Ulang</h3>
+            <p class="card-sub">Bank soal salah lengkap dengan alasan kesalahan dan mode flashcard review.</p>
+          </div>
+        </button>
+
+        <button type="button" class="bento-card hub-card" id="btn-latihan-log-manual">
+          <span class="tile-icon bg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          <div>
+            <h3>Catat Hasil Tryout / Latihan Luar</h3>
+            <p class="card-sub">Input jumlah soal, benar, dan salah dari TO offline atau PDF agar statistik lengkap.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: PROFIL (EDIT PROFIL, BYOK AI, STATISTIK & BACKUP)
+         =================================================================== -->
+    <section id="view-profil" class="app-view">
+      <div class="page-head">
+        <div>
+          <span class="section-kicker">100% LOCALSTORAGE • TANPA LOGIN</span>
+          <h2 class="page-title">Profil &amp; Pengaturan</h2>
+        </div>
+      </div>
+
+      <!-- KARTU RINGKASAN PROFIL -->
+      <div class="bento-card profil-hero-card">
+        <div class="profil-identity">
+          <div class="profil-avatar-lg" id="profil-avatar-display">
+            <svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M32 6C24 16 16 23 16 35C16 44 23 50 32 50C41 50 48 44 48 35C48 25 41 18 37 13C36 18 33 20 32 6Z" fill="#F97316" stroke="#9A3412" stroke-width="2.2"/><path d="M32 16C27 23 22 28 22 36C22 42 26 46 32 46C38 46 42 42 42 36C42 29 37 24 32 16Z" fill="#FACC15"/><circle cx="27" cy="34" r="4.2" fill="#FEF08A" stroke="#7C2D12" stroke-width="1.8"/><circle cx="37" cy="34" r="4.2" fill="#FEF08A" stroke="#7C2D12" stroke-width="1.8"/><path d="M14 48L20 42H44L50 48L44 58H20L14 48Z" fill="#B91C1C" stroke="#450A0A" stroke-width="2"/><circle cx="32" cy="44" r="3.5" fill="#F59E0B" stroke="#450A0A" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <span class="profil-avatar-badge" id="profil-avatar-title">IGNIS CLOAK</span>
+            <h3 class="profil-name" id="profil-name-display">Pejuang SNBT</h3>
+            <div class="profil-target" id="profil-target-display">Target Kampus &amp; Jurusan Impian</div>
+            <div class="muted" id="profil-date-display">Target UTBK: 10 Mei 2027</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT PROFIL & TARGET -->
+      <div class="bento-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Edit Profil &amp; Target Belajar</h3>
+            <p class="card-sub">Semua perubahan tersimpan otomatis di perangkat ini.</p>
+          </div>
+        </div>
+
+        <form id="form-profil-edit" class="stack-form">
+          <div class="form-field">
+            <label>Pilih 1 dari 8 Model Avatar Maskot</label>
+            <div class="avatar-picker-grid" id="profil-avatar-picker"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="prof-name">Nama Panggilan</label>
+              <input type="text" id="prof-name" class="bento-input" placeholder="Contoh: Raka" required>
+            </div>
+            <div class="form-field">
+              <label for="prof-campus">Target Kampus</label>
+              <input type="text" id="prof-campus" class="bento-input" placeholder="Contoh: ITB / UI / UGM" required>
+            </div>
+            <div class="form-field">
+              <label for="prof-major">Jurusan Impian</label>
+              <input type="text" id="prof-major" class="bento-input" placeholder="Contoh: STEI-R / Kedokteran" required>
+            </div>
+            <div class="form-field">
+              <label for="set-target-date">Tanggal UTBK/SNBT 2027</label>
+              <input type="date" id="set-target-date" class="bento-input" required>
+            </div>
+            <div class="form-field">
+              <label for="set-min-hours">Target Minimal (Jam/Hari)</label>
+              <input type="number" id="set-min-hours" class="bento-input" min="1" max="14" step="0.5" required>
+            </div>
+            <div class="form-field">
+              <label for="set-max-hours">Target Maksimal (Jam/Hari)</label>
+              <input type="number" id="set-max-hours" class="bento-input" min="2" max="16" step="0.5" required>
+            </div>
+            <div class="form-field">
+              <label for="set-focus-mins">Fokus Pomodoro (Menit)</label>
+              <input type="number" id="set-focus-mins" class="bento-input" min="5" max="90" required>
+            </div>
+            <div class="form-field">
+              <label for="set-break-mins">Istirahat Pomodoro (Menit)</label>
+              <input type="number" id="set-break-mins" class="bento-input" min="1" max="30" required>
+            </div>
+            <div class="form-field">
+              <label for="set-total-questions">Target Total Soal SNBT</label>
+              <input type="number" id="set-total-questions" class="bento-input" min="100" max="100000" step="100" required>
+            </div>
+            <div class="form-field">
+              <label for="set-daily-questions">Target Soal Harian</label>
+              <input type="number" id="set-daily-questions" class="bento-input" min="10" max="500" step="5" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-grad">Simpan Profil &amp; Target</button>
+        </form>
+      </div>
+
+      <!-- PENGATURAN AI MANDIRI (BYOK) -->
+      <div class="bento-card byok-card">
+        <div class="card-head">
+          <div>
+            <span class="card-tag">BRING YOUR OWN KEY (BYOK)</span>
+            <h3 class="card-title">Pengaturan AI Gemini Mandiri</h3>
+            <p class="card-sub">Koneksi langsung ke endpoint resmi Google Gemini tanpa server perantara.</p>
+          </div>
+        </div>
+
+        <form id="profil-byok-form" class="stack-form">
+          <div class="form-field">
+            <label for="profil-provider">Mode Routing AI (3-Tier Fallback)</label>
+            <select id="profil-provider" class="bento-input">
+              <option value="auto_3tier">Auto 3-Tier: Gemini &rarr; 9Router &rarr; Offline (Rekomendasi)</option>
+              <option value="gemini">Google Gemini &rarr; Offline</option>
+              <option value="9router">Langsung 9Router &rarr; Offline</option>
+              <option value="openrouter">OpenRouter &rarr; Offline</option>
+              <option value="offline">Mode Cadangan Offline (100% Lokal)</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="profil-key-wrap">
+            <label for="profil-api-key" id="profil-api-key-label">Tier 1 — Gemini API Key</label>
+            <div class="input-with-btn">
+              <input type="password" id="profil-api-key" class="bento-input" placeholder="Tempel AIzaSy... milikmu" autocomplete="off">
+              <button type="button" class="btn-chip" id="profil-toggle-key">Lihat</button>
+            </div>
+          </div>
+
+          <div class="form-grid" id="profil-model-wrap">
+            <div class="form-field">
+              <label for="profil-preset-model">Preset Model Tier 1</label>
+              <select id="profil-preset-model" class="bento-input">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash - Cepat &amp; Reaktif</option>
+                <option value="gemini-3.8-pro">Gemini 3.8 Pro - Penalaran Soal Sulit</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="profil-custom-model">Custom Model ID (Bebas)</label>
+              <input type="text" id="profil-custom-model" class="bento-input" placeholder="Opsional, misal: gemini-3.8-flash">
+            </div>
+          </div>
+
+          <div id="profil-9router-wrap" class="stack-form" style="padding:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--orange-600);">TIER 2 — CADANGAN 9ROUTER (Otomatis dipakai saat Gemini penuh)</div>
+            <div class="form-field">
+              <label for="profil-9r-key">9Router API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="profil-9r-key" class="bento-input" placeholder="Tempel sk-... dari dashboard 9Router" autocomplete="off">
+                <button type="button" class="btn-chip" id="profil-toggle-9r-key">Lihat</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="profil-9r-url">Base URL 9Router</label>
+                <input type="text" id="profil-9r-url" class="bento-input" placeholder="http://localhost:20128/v1">
+              </div>
+              <div class="form-field">
+                <label for="profil-9r-model">Model / Combo ID 9Router</label>
+                <div class="input-with-btn">
+                  <input type="text" id="profil-9r-model" list="nine-router-models-list" class="bento-input" placeholder="auto (otomatis pilih combo aktif)">
+                  <button type="button" class="btn-chip" id="profil-9r-refresh" title="Muat daftar combo &amp; model dari 9Router">Muat Model</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <label class="checkbox-inline" style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:600;color:var(--ink-secondary);cursor:pointer;">
+            <input type="checkbox" id="profil-offline-fallback" checked>
+            Tier 3: Otomatis pindah ke Mode Cadangan Offline jika Gemini &amp; 9Router penuh/offline
+          </label>
+
+          <!-- PENGATURAN SUARA ELEVENLABS (OPSIONAL + SMART FALLBACK) -->
+          <div class="stack-form" style="padding:12px;background:var(--orange-50);border:1px solid #FED7AA;border-radius:14px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--red-600);">PENGATURAN SUARA ELEVENLABS (OPSIONAL — OTOMATIS FALLBACK KE TTS OFFLINE)</div>
+            <div class="form-field">
+              <label for="profil-el-key">ElevenLabs API Key</label>
+              <div class="input-with-btn">
+                <input type="password" id="profil-el-key" class="bento-input" placeholder="Kosongkan jika pakai TTS bawaan, atau tempel sk_..." autocomplete="off">
+                <button type="button" class="btn-chip" id="profil-toggle-el-key">Lihat</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="profil-el-model">Model Suara ElevenLabs</label>
+                <select id="profil-el-model" class="bento-input">
+                  <option value="eleven_flash_v2_5">eleven_flash_v2_5 (Super Cepat &amp; Hemat Kuota)</option>
+                  <option value="eleven_multilingual_v2">eleven_multilingual_v2 (Intonasi Ultra Natural)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="profil-el-voice">Voice ID Avatar (Default: TrU3igk19A4aIUi2GAA2)</label>
+                <input type="text" id="profil-el-voice" class="bento-input" placeholder="TrU3igk19A4aIUi2GAA2" value="TrU3igk19A4aIUi2GAA2">
+                <div class="voice-preset-bar">
+                  <button type="button" class="btn-chip active-gold js-el-voice-preset" data-voice-id="TrU3igk19A4aIUi2GAA2" data-voice-name="Avatar Utama (TrU3igk...)">Avatar Utama</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="EXAVITQu4vr4xnSDxMaL" data-voice-name="Bella (Premade)">Bella</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="pNInz6obpgDQGcFmaJgB" data-voice-name="Adam (Premade)">Adam</button>
+                  <button type="button" class="btn-chip js-el-voice-preset" data-voice-id="21m00Tcm4TlvDq8ikWAM" data-voice-name="Rachel (Premade)">Rachel</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary btn-sm" id="profil-test-el">Tes Suara Avatar (ElevenLabs / TTS)</button>
+            </div>
+          </div>
+
+          <div class="byok-actions">
+            <button type="submit" class="btn-primary-grad">Simpan Kunci &amp; Model</button>
+            <button type="button" class="btn-secondary" id="profil-test-ai">Tes Koneksi &amp; Suara</button>
+          </div>
+          <div id="profil-test-status" class="ai-test-status"></div>
+        </form>
+
+        <div class="byok-guide">
+          <div class="byok-guide-title">Alur 3-Tier Anti-Lonjakan:</div>
+          <ol>
+            <li><strong>Tier 1 (Google Gemini):</strong> Ambil kunci gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.</li>
+            <li><strong>Tier 2 (9Router):</strong> Masukkan API Key 9Router + Base URL (default <code>http://localhost:20128/v1</code> atau URL server 9Router kamu) &amp; nama model/combo.</li>
+            <li><strong>Tier 3 (Offline):</strong> Jika keduanya sibuk/offline, Mentor Lokal otomatis menjawab &amp; tetap mendukung 3 mode + Pemicu Ciut.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- RINGKASAN STATISTIK & RIWAYAT -->
+      <div class="bento-card">
+        <h3 class="card-title">Statistik Performa &amp; Jam Belajar</h3>
+        <div class="stats-kpi-row" style="margin-top: 12px;">
+          <div class="kpi-pill">
+            <span class="muted">Total Pengerjaan</span>
+            <strong class="font-num" id="stats-total-questions">0 soal</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Akurasi Total</span>
+            <strong class="font-num" id="stats-accuracy-overall">0%</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Status Error Log</span>
+            <strong id="stats-error-summary">-</strong>
+          </div>
+        </div>
+
+        <h4 class="sub-card-title">Jam Belajar Mingguan</h4>
+        <div class="weekly-bars" id="stats-hours-chart"></div>
+
+        <h4 class="sub-card-title">Riwayat Pengerjaan Soal Terakhir</h4>
+        <div id="stats-practice-history" class="history-list"></div>
+      </div>
+
+      <!-- BACKUP & RESTORE JSON -->
+      <div class="bento-card">
+        <div class="card-tag">BACKUP &amp; PINDAH PERANGKAT</div>
+        <h3 class="card-title" style="margin-top: 4px;">Cadangkan Data Lokal (JSON)</h3>
+        <p class="muted" style="margin: 4px 0 12px;">Export statistik, error log, dan jadwal ke file <code>.json</code>. (API Key tidak ikut diekspor demi keamanan.)</p>
+        <div class="backup-actions">
+          <button type="button" class="btn-secondary" id="btn-export-data">Export File (.json)</button>
+          <button type="button" class="btn-secondary" id="btn-copy-backup">Salin Teks Backup</button>
+          <label class="btn-secondary file-label">
+            Import File (.json)
+            <input type="file" id="input-import-data" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <div class="form-field" style="margin-top: 12px;">
+          <label for="backup-json-text">Backup / Restore via Teks (Khusus APK Android)</label>
+          <textarea id="backup-json-text" class="bento-textarea" rows="3" placeholder="Tempel teks JSON backup di sini lalu klik Pulihkan..."></textarea>
+          <button type="button" class="btn-chip active-gold" id="btn-restore-text-backup" style="align-self: flex-start; margin-top: 4px;">Pulihkan dari Teks JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: SMART POMODORO 25/5 + SUBJECT ROTATOR
+         =================================================================== -->
+    <section id="view-pomodoro" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Smart Pomodoro 25/5</h2>
+      </div>
+
+      <div class="bento-card pomo-card">
+        <div class="card-head">
+          <span class="card-tag" id="pomo-phase-badge">FOKUS POMODORO // 25:00</span>
+          <button type="button" class="btn-chip" id="btn-pomo-mute">Suara: ON</button>
+        </div>
+
+        <div class="pomo-subject-bar">
+          <label for="pomo-subject-select" class="sr-only">Pilih Subtes UTBK</label>
+          <select id="pomo-subject-select" class="bento-input">
+            <optgroup label="MATERI BERAT (Kuantitatif &amp; Logika)">
+              <option value="PK">PK — Pengetahuan Kuantitatif</option>
+              <option value="PM">PM — Penalaran Matematika</option>
+              <option value="PU">PU — Penalaran Umum</option>
+            </optgroup>
+            <optgroup label="MATERI RINGAN (Literasi &amp; Bahasa)">
+              <option value="LBE">LBE — Literasi Bahasa Inggris</option>
+              <option value="LBI">LBI — Literasi Bahasa Indonesia</option>
+              <option value="PPU">PPU — Pengetahuan &amp; Pemahaman Umum</option>
+              <option value="PBM">PBM — Pemahaman Bacaan &amp; Menulis</option>
+            </optgroup>
+          </select>
+          <span class="load-badge heavy" id="pomo-load-tag">MATERI BERAT</span>
+        </div>
+
+        <div class="rotator-banner" id="pomo-rotator-banner">
+          <div class="rotator-text" id="pomo-rotator-text">
+            Rotasi cerdas aktif: selang-seling materi Berat &amp; Ringan untuk cegah burnout.
+          </div>
+          <button type="button" class="btn-primary-grad btn-sm hidden" id="btn-accept-rotation">Ganti Subtes</button>
+        </div>
+
+        <div class="pomo-clock-box">
+          <div class="pomo-digits font-num" id="pomo-timer-display">25:00</div>
+          <div class="progress-track" style="margin: 12px 0 8px;">
+            <div class="pomo-progress-fill" id="pomo-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="pomo-pattern-row">
+            <span class="muted">Pola beban beruntun:</span>
+            <span class="pattern-dots" id="pomo-streak-dots">○ ○</span>
+            <span class="muted" id="pomo-cycle-note">(0/2)</span>
+          </div>
+        </div>
+
+        <div class="pomo-controls">
+          <button type="button" class="btn-primary-grad" id="btn-pomo-start">Mulai Fokus</button>
+          <button type="button" class="btn-secondary" id="btn-pomo-reset">Reset</button>
+          <button type="button" class="btn-secondary" id="btn-pomo-skip">Lewati Fase</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: CAROUSEL RUMUS CEPAT
+         =================================================================== -->
+    <section id="view-formulas" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Carousel Rumus Cepat</h2>
+      </div>
+
+      <div class="bento-card">
+        <div class="formula-top-controls">
+          <input type="search" id="formula-search" class="bento-input" placeholder="Cari rumus (Vieta, Bola, Sin)...">
+        </div>
+
+        <div class="pill-bar" id="formula-cat-bar">
+          <button type="button" class="pill active" data-cat="all">Semua</button>
+          <button type="button" class="pill" data-cat="kuadrat">Kuadrat &amp; Linear</button>
+          <button type="button" class="pill" data-cat="geometri">Geometri 2D &amp; 3D</button>
+          <button type="button" class="pill" data-cat="deret">Barisan &amp; Deret</button>
+          <button type="button" class="pill" data-cat="trigonometri">Trigonometri</button>
+          <button type="button" class="pill" data-cat="pinned">Ditandai (<span id="pinned-count">0</span>)</button>
+        </div>
+
+        <div id="formula-carousel-stage">
+          <div class="carousel-topbar">
+            <span class="mono-meta font-num" id="formula-counter">1 / 16</span>
+            <div class="carousel-nav-btns">
+              <button type="button" class="btn-secondary" id="btn-formula-prev">&larr; Prev</button>
+              <button type="button" class="btn-secondary" id="btn-formula-next">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="formula-card" id="formula-card-container"></div>
+          <div class="formula-index-strip" id="formula-index-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: JADWAL & RENCANA BELAJAR (AUTO-SHIFT TIME-BLOCKING)
+         =================================================================== -->
+    <section id="view-schedule" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Jadwal Belajar Otomatis</h2>
+      </div>
+
+      <div class="bento-card sch-autoshift-banner">
+        <div class="card-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="card-tag">AUTO-SHIFT TIME-BLOCKING</span>
+            <h3 class="card-title">Mode Belajar Terjadwal Otomatis</h3>
+            <p class="card-sub">Timer header menghitung mundur blok saat ini, lalu berbunyi chime lembut dan otomatis berpindah ke subtes atau pembahasan berikutnya.</p>
+          </div>
+          <button type="button" class="btn-primary-grad" id="btn-start-scheduled-mode">Mulai Terjadwal &rarr;</button>
+        </div>
+
+        <div class="sch-autoshift-opts">
+          <div class="form-field" style="margin-bottom:0; flex:1;">
+            <label for="sch-end-action">Saat Waktu Blok Habis:</label>
+            <select id="sch-end-action" class="bento-input">
+              <option value="next">Otomatis Pindah ke Sesi Soal Subtes Berikutnya (Pembahasan di Blok Akhir)</option>
+              <option value="review">Langsung Buka Halaman Pembahasan Dulu</option>
+            </select>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-sch-reset-default" style="align-self:flex-end;">Reset Preset Default</button>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Daftar Blok Jadwal Harian</h3>
+            <p class="card-sub" id="schedule-summary">0 / 7 blok selesai hari ini</p>
+          </div>
+        </div>
+
+        <form id="form-schedule-add" class="schedule-add-form">
+          <input type="hidden" id="sch-edit-id" value="">
+          <div class="sch-form-cell">
+            <label for="sch-start-time">Jam Mulai</label>
+            <input type="time" id="sch-start-time" class="bento-input" value="07:00" required>
+          </div>
+          <div class="sch-form-cell">
+            <label for="sch-end-time">Jam Selesai</label>
+            <input type="time" id="sch-end-time" class="bento-input" value="08:00" required>
+          </div>
+          <div class="sch-form-cell">
+            <label for="sch-subtes">Subtes UTBK</label>
+            <select id="sch-subtes" class="bento-input">
+              <option value="PK">PK</option>
+              <option value="PPU">PPU</option>
+              <option value="PU">PU</option>
+              <option value="PBM">PBM</option>
+              <option value="LBI">LBI</option>
+              <option value="LBE">LBE</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+          <div class="sch-form-cell">
+            <label for="sch-target-q">Target Soal</label>
+            <input type="number" id="sch-target-q" class="bento-input" min="1" max="100" value="10" required>
+          </div>
+          <div class="sch-form-cell sch-cell-wide">
+            <label for="sch-title">Catatan Agenda (Opsional)</label>
+            <input type="text" id="sch-title" class="bento-input" placeholder="Contoh: Paket Soal PK Pagi (kosongkan = otomatis)">
+          </div>
+          <div class="sch-form-btns">
+            <button type="submit" class="btn-primary-grad" id="btn-sch-submit">+ Tambah Blok</button>
+            <button type="button" class="btn-secondary hidden" id="btn-sch-cancel-edit">Batal</button>
+          </div>
+        </form>
+
+        <div id="schedule-list" class="schedule-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: ERROR LOG & EVALUASI SOAL SALAH
+         =================================================================== -->
+    <section id="view-errorlog" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Error Log &amp; Evaluasi</h2>
+      </div>
+
+      <div class="bento-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Statistik Kesalahan</h3>
+            <p class="card-sub">Catat jebakan tryout/latihan agar tidak diulang</p>
+          </div>
+          <div class="header-btns">
+            <button type="button" class="btn-secondary" id="btn-start-review">Review Ulang (0)</button>
+            <button type="button" class="btn-primary-grad" id="btn-toggle-error-form">+ Catat Soal Salah</button>
+          </div>
+        </div>
+
+        <div class="error-stats-grid">
+          <div class="kpi-pill">
+            <span class="muted">Total Tercatat</span>
+            <strong class="font-num" id="err-stat-total">0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Belum Dikuasai</span>
+            <strong class="txt-amber font-num" id="err-stat-pending">0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Alasan Terbanyak</span>
+            <strong class="txt-red" id="err-stat-top-reason">-</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Subtes Rawan</span>
+            <strong class="txt-blue" id="err-stat-top-subtes">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <form id="form-error-log" class="bento-card error-form hidden">
+        <div class="card-head">
+          <span class="card-tag">TAMBAH CATATAN SOAL SALAH</span>
+          <button type="button" class="btn-chip" id="btn-close-error-form">Tutup</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="err-subtes">Subtes UTBK</label>
+            <select id="err-subtes" class="bento-input" required>
+              <option value="PK">PK — Pengetahuan Kuantitatif</option>
+              <option value="PM">PM — Penalaran Matematika</option>
+              <option value="PU">PU — Penalaran Umum</option>
+              <option value="PPU">PPU — Pengetahuan &amp; Pemahaman Umum</option>
+              <option value="PBM">PBM — Pemahaman Bacaan &amp; Menulis</option>
+              <option value="LBI">LBI — Literasi Bahasa Indonesia</option>
+              <option value="LBE">LBE — Literasi Bahasa Inggris</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="err-reason">Alasan Salah</label>
+            <select id="err-reason" class="bento-input" required>
+              <option value="Kurang Teliti">Kurang Teliti</option>
+              <option value="Lupa Rumus">Lupa Rumus</option>
+              <option value="Kehabisan Waktu">Kehabisan Waktu</option>
+              <option value="Salah Konsep">Salah Konsep</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="err-source">Sumber / Tryout</label>
+            <input type="text" id="err-source" class="bento-input" placeholder="Contoh: TO Mandiri #2">
+          </div>
+          <div class="form-field">
+            <label for="err-topic">Topik Soal</label>
+            <input type="text" id="err-topic" class="bento-input" placeholder="Contoh: Fungsi Kuadrat" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="err-question">Ringkasan Soal / Jebakan</label>
+          <textarea id="err-question" class="bento-textarea" rows="2" placeholder="Tulis inti soal atau bagian yang mengecoh..." required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="err-solution">Konsep &amp; Solusi Benar</label>
+          <textarea id="err-solution" class="bento-textarea" rows="2" placeholder="Tulis rumus atau langkah cepat yang benar..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary-grad">Simpan ke Error Log</button>
+        </div>
+      </form>
+
+      <div class="filter-bar">
+        <select id="err-filter-subtes" class="bento-select-sm">
+          <option value="ALL">Semua Subtes</option>
+          <option value="PK">PK</option>
+          <option value="PM">PM</option>
+          <option value="PU">PU</option>
+          <option value="PPU">PPU</option>
+          <option value="PBM">PBM</option>
+          <option value="LBI">LBI</option>
+          <option value="LBE">LBE</option>
+        </select>
+        <select id="err-filter-reason" class="bento-select-sm">
+          <option value="ALL">Semua Alasan</option>
+          <option value="Kurang Teliti">Kurang Teliti</option>
+          <option value="Lupa Rumus">Lupa Rumus</option>
+          <option value="Kehabisan Waktu">Kehabisan Waktu</option>
+          <option value="Salah Konsep">Salah Konsep</option>
+        </select>
+        <select id="err-filter-status" class="bento-select-sm">
+          <option value="ALL">Semua Status</option>
+          <option value="pending">Belum Dikuasai</option>
+          <option value="mastered">Sudah Paham</option>
+        </select>
+      </div>
+
+      <div id="error-list" class="error-list"></div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: LATIHAN SOAL SUBTES (MINI-QUIZ PACE UTBK)
+         =================================================================== -->
+    <section id="view-quiz" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Latihan Soal Subtes (Pace UTBK)</h2>
+      </div>
+
+      <div id="quiz-setup" class="bento-card">
+        <h3 class="card-title">Pilih Paket Latihan Cepat</h3>
+        <p class="card-sub">Hasil pengerjaan otomatis tercatat ke grafik mingguan, akurasi, dan total soal.</p>
+
+        <div class="form-grid" style="margin-top: 12px;">
+          <div class="form-field">
+            <label for="quiz-subtes-select">Pilih Subtes</label>
+            <select id="quiz-subtes-select" class="bento-input">
+              <option value="ALL">Campuran Semua Subtes</option>
+              <option value="PK">PK — Pengetahuan Kuantitatif (75 dtk/soal)</option>
+              <option value="PM">PM — Penalaran Matematika (90 dtk/soal)</option>
+              <option value="PU">PU — Penalaran Umum (60 dtk/soal)</option>
+              <option value="LBE">LBE — Literasi Bahasa Inggris (90 dtk/soal)</option>
+              <option value="LBI">LBI — Literasi Bahasa Indonesia (75 dtk/soal)</option>
+              <option value="PPU">PPU — Pengetahuan &amp; Pemahaman Umum (45 dtk/soal)</option>
+              <option value="PBM">PBM — Pemahaman Bacaan &amp; Menulis (60 dtk/soal)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="quiz-count-select">Jumlah Soal</label>
+            <select id="quiz-count-select" class="bento-input">
+              <option value="5">5 Soal (Sprint Cepat)</option>
+              <option value="10">10 Soal (Latihan Standar)</option>
+              <option value="15">15 Soal (Paket Intensif)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pace-info-box" id="quiz-pace-preview"></div>
+        <button type="button" class="btn-primary-grad" id="btn-start-quiz">Mulai Latihan Sekarang</button>
+      </div>
+
+      <div id="quiz-active" class="bento-card hidden">
+        <div class="quiz-top-meta">
+          <div class="quiz-badges">
+            <span class="card-tag font-num" id="quiz-q-progress">SOAL 1 / 5</span>
+            <span class="load-badge heavy" id="quiz-q-subtes">PK</span>
+          </div>
+          <div class="pace-readout font-num">
+            <span id="quiz-pace-timer">00:00 / 01:15</span>
+            <span class="pace-pill ok" id="quiz-pace-status">ON PACE</span>
+          </div>
+        </div>
+
+        <div class="pace-bar-track">
+          <div class="pace-bar-fill" id="quiz-pace-bar-fill" style="width: 0%"></div>
+        </div>
+
+        <!-- SPEECH BUBBLE TIPS LANGKAH PERTAMA + GOSPEAK -->
+        <div class="first-step-bubble" id="quiz-first-step-bubble">
+          <div class="bubble-head">
+            <span class="bubble-badge">Tips Langkah Pertama:</span>
+            <div class="gospeak-inline-tools">
+              <div class="gospeak-speed-group" role="group" aria-label="Kecepatan Suara GOSpeak">
+                <button type="button" class="btn-chip js-gospeak-rate" data-rate="1">1.0x</button>
+                <button type="button" class="btn-chip js-gospeak-rate" data-rate="1.25">1.25x</button>
+              </div>
+              <button type="button" class="btn-gospeak" id="btn-gospeak-tip" data-gospeak-key="tip" data-default-label="Dengarkan GOSpeak">
+                <span class="gospeak-icon" aria-hidden="true"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+                <span class="js-gospeak-btn-label">Dengarkan GOSpeak</span>
+              </button>
+            </div>
+          </div>
+          <p class="bubble-text" id="quiz-first-step-tip"></p>
+        </div>
+
+        <div id="quiz-wacana-box" class="wacana-passage-box hidden"></div>
+        <div class="quiz-question-bar">
+          <span class="card-tag">PERTANYAAN</span>
+          <button type="button" class="btn-gospeak btn-gospeak-sm" id="btn-gospeak-question" data-gospeak-key="question" data-default-label="Bacakan Soal">
+            <span class="gospeak-icon" aria-hidden="true"><svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+            <span class="js-gospeak-btn-label">Bacakan Soal</span>
+          </button>
+        </div>
+        <div class="quiz-question" id="quiz-question-text"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn-secondary" id="btn-quiz-quit">Akhiri</button>
+          <button type="button" class="btn-primary-grad" id="btn-quiz-next" disabled>Jawab &amp; Lanjut &rarr;</button>
+        </div>
+      </div>
+
+      <div id="quiz-results" class="bento-card hidden">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Hasil Latihan &amp; Pembahasan</h3>
+            <p class="card-sub">Klik tombol GOSpeak di kotak pembahasan untuk mendengarkan suara tutor.</p>
+          </div>
+          <div class="header-btns" style="align-items: center;">
+            <div class="gospeak-speed-group" role="group" aria-label="Kecepatan Suara GOSpeak">
+              <button type="button" class="btn-chip js-gospeak-rate" data-rate="1">1.0x Normal</button>
+              <button type="button" class="btn-chip js-gospeak-rate" data-rate="1.25">1.25x Cepat</button>
+            </div>
+            <button type="button" class="btn-primary-grad" id="btn-quiz-retry">Latihan Lagi</button>
+          </div>
+        </div>
+
+        <div id="quiz-scheduled-next-banner" class="rotator-banner hidden" style="margin-bottom: 12px;">
+          <div class="rotator-text" id="quiz-scheduled-banner-text"></div>
+          <button type="button" class="btn-primary-grad btn-sm" id="btn-quiz-sched-next">Lanjut Blok Berikutnya &rarr;</button>
+        </div>
+
+        <div class="error-stats-grid" style="margin-bottom: 14px;">
+          <div class="kpi-pill">
+            <span class="muted">Skor Benar</span>
+            <strong class="font-num" id="res-score">0 / 0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Akurasi</span>
+            <strong class="txt-green font-num" id="res-accuracy">0%</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Rata-rata Pace</span>
+            <strong class="font-num" id="res-avg-pace">0 dtk</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Over-Pace</span>
+            <strong class="txt-amber font-num" id="res-overpace">0 soal</strong>
+          </div>
+        </div>
+
+        <div id="quiz-review-list" class="quiz-review-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: HITUNG CEPAT (PAULI / KUANTITATIF 60 DETIK)
+         =================================================================== -->
+    <section id="view-speeddrill" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Hitung Cepat (Pauli / Kuantitatif)</h2>
+      </div>
+
+      <div id="drill-setup" class="bento-card">
+        <h3 class="card-title">Latih Refleks Hitung 60 Detik</h3>
+        <p class="card-sub">Bantu kurangi salah hitung ("Kurang Teliti") di subtes PK dan PM.</p>
+
+        <div class="form-field" style="margin-top: 12px;">
+          <label for="drill-mode-select">Pilih Mode Hitung Cepat</label>
+          <select id="drill-mode-select" class="bento-input">
+            <option value="arith">Hitung Cepat Campuran (Satuan, Puluhan &amp; Ratusan)</option>
+            <option value="quant">Kuantitatif Kilat (Persen, Kuadrat, Aljabar Dasar)</option>
+            <option value="pauli">Pauli Klasik (Khusus Digit Satuan Penjumlahan)</option>
+          </select>
+        </div>
+
+        <div id="drill-last-result" class="pace-info-box hidden"></div>
+        <button type="button" class="btn-primary-grad" id="btn-start-drill">Mulai Sprint 60 Detik</button>
+      </div>
+
+      <div id="drill-active" class="bento-card hidden">
+        <div class="card-head">
+          <span class="badge-streak font-num" id="drill-timer">60s</span>
+          <strong class="font-num" id="drill-score">Benar 0 / 0</strong>
+          <button type="button" class="btn-chip btn-danger-soft" id="btn-stop-drill">Selesai</button>
+        </div>
+
+        <div class="drill-stage">
+          <div class="drill-prompt font-num" id="drill-prompt">6 + 8</div>
+          <div class="drill-answer-box font-num" id="drill-input-display">_</div>
+          <div id="drill-feedback" class="drill-feedback hidden" aria-live="polite"></div>
+          <div class="muted" id="drill-hint"></div>
+        </div>
+
+        <div class="drill-keypad" id="drill-keypad">
+          <button type="button" class="key-btn font-num" data-key="1">1</button>
+          <button type="button" class="key-btn font-num" data-key="2">2</button>
+          <button type="button" class="key-btn font-num" data-key="3">3</button>
+          <button type="button" class="key-btn font-num" data-key="4">4</button>
+          <button type="button" class="key-btn font-num" data-key="5">5</button>
+          <button type="button" class="key-btn font-num" data-key="6">6</button>
+          <button type="button" class="key-btn font-num" data-key="7">7</button>
+          <button type="button" class="key-btn font-num" data-key="8">8</button>
+          <button type="button" class="key-btn font-num" data-key="9">9</button>
+          <button type="button" class="key-btn key-muted" data-key="back">&larr;</button>
+          <button type="button" class="key-btn font-num" data-key="0">0</button>
+          <button type="button" class="key-btn key-ok" id="drill-key-enter" data-key="enter">Submit</button>
+        </div>
+        <div style="text-align: center; margin-top: 10px;">
+          <button type="button" class="btn-secondary" id="btn-drill-submit-manual" style="width: 100%; max-width: 300px;">Submit Jawaban (Enter)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: MINI-GAME 1 — MATH METEOR
+         =================================================================== -->
+    <section id="view-meteor" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Math Meteor</h2>
+      </div>
+
+      <div id="meteor-setup" class="bento-card">
+        <div class="card-head">
+          <div>
+            <span class="card-tag">JEDA POMODORO • KUANTITATIF</span>
+            <h3 class="card-title" style="margin-top:6px;">Pertahankan Lapangan dari Hujan Meteor Soal!</h3>
+            <p class="card-sub">Bantu maskot api menembakkan roket ke meteor perkalian, akar, pecahan, &amp; aljabar! Tekan 1 dari 4 tombol besar di dock bawah (atau tombol 1–4 di keyboard). Hati-hati: salah jawab 2 kali akan mengurangi 1 nyawa!</p>
+          </div>
+          <div class="kpi-pill" style="min-width:120px;text-align:center;">
+            <span class="muted">Personal Best</span>
+            <strong class="font-num txt-red" id="meteor-best-badge">0</strong>
+          </div>
+        </div>
+        <div class="byok-actions">
+          <button type="button" class="btn-primary-grad" id="btn-start-meteor">Mulai Math Meteor &rarr;</button>
+          <button type="button" class="btn-chip js-game-sfx-toggle">SFX: ON</button>
+        </div>
+      </div>
+
+      <div id="meteor-active" class="meteor-game-wrapper hidden">
+        <!-- PANGGUNG CANVAS HD v3.0 + OVERLAY NEO-BENTO -->
+        <div id="meteor-stage-box" class="meteor-stage-box">
+          <canvas id="meteor-canvas" class="meteor-canvas"></canvas>
+
+          <!-- Baris 1 Pojok Kiri & Kanan Atas: Nyawa | SFX: ON/OFF + Akhiri -->
+          <div class="meteor-top-strip">
+            <span class="meteor-lives-inline" id="meteor-lives" aria-label="Sisa Nyawa"></span>
+            <div class="meteor-top-actions">
+              <button type="button" class="m-top-pill m-sfx-pill js-game-sfx-toggle" aria-pressed="true">SFX: ON</button>
+              <button type="button" class="m-top-pill m-end-pill" id="btn-stop-meteor">Akhiri</button>
+            </div>
+          </div>
+
+          <!-- Baris 2 HUD 3 Kapsul (Waktu, Combo Api, Bintang Skor) -->
+          <div class="meteor-overlay-hud">
+            <div class="meteor-hud-col">
+              <div class="m-pill m-pill-white font-num">
+                <span class="m-pill-icon"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+                <span id="meteor-clock">01:00</span>
+              </div>
+              <span class="meteor-brand-label">MATH METEOR</span>
+            </div>
+
+            <div class="m-pill m-pill-combo font-num" id="meteor-combo-pill">
+              <svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c1.5 4 4.5 6 4.5 10.5a4.5 4.5 0 1 1-9 0C7.5 9 9.5 7 10 4.5c.8 1.5 1.8 2 2-2.5z"/></svg>
+              <span id="meteor-combo">COMBO x1</span>
+            </div>
+
+            <div class="m-pill m-pill-white font-num">
+              <span class="m-pill-star"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span id="meteor-score">0</span>
+            </div>
+          </div>
+
+          <!-- Overlay Dock Bawah 4 Tombol Lingkaran Besar -->
+          <div class="meteor-answer-dock">
+            <div id="meteor-choices" class="meteor-dock-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: MINI-GAME 2 — DUEL SINONIM & ANALOGI KBBI (30 DETIK)
+         =================================================================== -->
+    <section id="view-sinonim" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Duel Sinonim &amp; Analogi KBBI</h2>
+      </div>
+
+      <div id="sinonim-setup" class="bento-card">
+        <div class="card-head">
+          <div>
+            <span class="card-tag">JEDA POMODORO • VERBAL UTBK</span>
+            <h3 class="card-title" style="margin-top:6px;">Tantangan 30 Detik Kosakata KBBI &amp; Analogi!</h3>
+            <p class="card-sub">Uji refleks PPU &amp; PBM-mu dalam 30 detik. Jawab berturut-turut untuk melipatgandakan bonus Combo dan pancing komentar AI Mentor!</p>
+          </div>
+          <div class="kpi-pill" style="min-width:120px;text-align:center;">
+            <span class="muted">Personal Best</span>
+            <strong class="font-num txt-red" id="sinonim-best-badge">0</strong>
+          </div>
+        </div>
+        <div class="byok-actions">
+          <button type="button" class="btn-primary-grad" id="btn-start-sinonim">Mulai Duel 30 Detik &rarr;</button>
+          <button type="button" class="btn-chip js-game-sfx-toggle">SFX: ON</button>
+        </div>
+      </div>
+
+      <div id="sinonim-active" class="bento-card hidden">
+        <div class="game-hud-bar">
+          <div class="game-hud-stat">
+            <span class="muted">Waktu</span>
+            <strong class="font-num txt-red" id="sinonim-timer">30.0s</strong>
+          </div>
+          <div class="game-hud-stat">
+            <span class="muted">Skor</span>
+            <strong class="font-num" id="sinonim-score">0</strong>
+          </div>
+          <div class="game-hud-stat">
+            <span class="muted">Combo</span>
+            <strong class="font-num game-combo-pill" id="sinonim-combo">x1</strong>
+          </div>
+          <button type="button" class="btn-chip btn-danger-soft" id="btn-stop-sinonim">Selesai</button>
+        </div>
+
+        <div class="progress-track" style="margin-bottom: 14px;">
+          <div class="progress-fill-grad" id="sinonim-time-bar" style="width: 100%"></div>
+        </div>
+
+        <div class="sinonim-stage">
+          <span class="card-tag" id="sinonim-type-pill">SINONIM KBBI</span>
+          <div class="sinonim-word" id="sinonim-prompt">EKLEKTIK</div>
+        </div>
+
+        <div id="sinonim-options" class="sinonim-options-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: MODE BELAJAR TERSTRUKTUR (MATERI -> PENJELASAN -> LATSOL BAB)
+         =================================================================== -->
+    <section id="view-belajar" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Mode Belajar Terstruktur</h2>
+      </div>
+
+      <!-- STEP 1: PILIH SUBTES & BAB -->
+      <div id="belajar-step-list">
+        <div class="bento-card belajar-hero-banner">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div>
+              <span class="card-tag">KURIKULUM 7 SUBTES • 1.000 SOAL SNBT</span>
+              <h3 class="card-title" style="margin-top:4px;">Pilih Subtes &amp; Bab Materi</h3>
+              <p class="card-sub" id="belajar-global-summary">0/30 Bab Dipelajari • 0/1000 Soal Dikuasai</p>
+            </div>
+          </div>
+          <div id="belajar-subtes-pills" class="pill-bar" style="margin-bottom:0;"></div>
+        </div>
+
+        <div id="belajar-chapters-grid" class="chapters-bento-grid"></div>
+      </div>
+
+      <!-- STEP 2: KARTU MATERI INTERAKTIF NEO-BENTO -->
+      <div id="belajar-step-materi" class="hidden">
+        <div class="bento-card">
+          <div class="materi-top-bar">
+            <button type="button" class="btn-secondary btn-sm" id="btn-materi-back-list">&larr; Daftar Bab</button>
+            <div class="tag-row">
+              <span class="tag-pill subtes" id="materi-subtes-badge">PU</span>
+              <span class="chapter-count-pill font-num" id="materi-progress-badge">0/36 Soal Dikuasai</span>
+            </div>
+          </div>
+
+          <h3 class="materi-main-title" id="materi-bab-title">Silogisme &amp; Deduksi</h3>
+          <p class="card-sub" id="materi-bab-ringkasan" style="margin-bottom:14px;"></p>
+
+          <div class="materi-tool-strip">
+            <button type="button" class="btn-gospeak" id="btn-materi-speak">
+              <svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Dengarkan Materi
+            </button>
+            <button type="button" class="btn-chip active-gold" id="btn-materi-ask-ai">
+              <svg class="ui-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Tanya AI Bagian Ini
+            </button>
+          </div>
+
+          <!-- 1) Penjelasan Ringkas Konsep Inti -->
+          <div class="materi-section-block">
+            <div class="card-tag" style="margin-bottom:8px;">KONSEP INTI BAB INI</div>
+            <ul id="materi-konsep-list" class="konsep-list"></ul>
+          </div>
+
+          <!-- 2) Kotak Highlight Merah-Oranye "Rumus Sakti & Trik Cepat SNBT" -->
+          <div class="rumus-sakti-box">
+            <div class="rumus-sakti-head">
+              <span class="rumus-sakti-pill">RUMUS SAKTI &amp; TRIK CEPAT SNBT</span>
+            </div>
+            <div class="rumus-sakti-body" id="materi-rumus-sakti"></div>
+          </div>
+
+          <!-- 3) 1 Contoh Soal Lengkap Beserta Langkah Pengerjaannya -->
+          <div class="materi-contoh-box">
+            <div class="card-tag" style="margin-bottom:6px;">CONTOH SOAL &amp; LANGKAH PENGERJAAN</div>
+            <div class="materi-contoh-q" id="materi-contoh-soal"></div>
+            <div class="materi-contoh-step-label">Langkah Penyelesaian:</div>
+            <div class="materi-contoh-steps" id="materi-contoh-langkah"></div>
+          </div>
+
+          <!-- 4) Tombol Aksi Besar Mulai Latsol Bab Ini -->
+          <div class="materi-cta-row">
+            <button type="button" class="btn-primary-grad btn-lg" id="btn-materi-start-latsol">Mulai Latsol Bab Ini &rarr;</button>
+            <button type="button" class="btn-secondary" id="btn-materi-start-all">Latih Semua Soal Bab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: LATSOL TERFOKUS BAB (KOREKSI & PEMBAHASAN INSTAN) -->
+      <div id="belajar-step-latsol" class="hidden">
+        <div class="bento-card">
+          <div class="quiz-top-meta">
+            <button type="button" class="btn-secondary btn-sm" id="btn-latsol-back-materi">&larr; Materi Bab</button>
+            <div class="quiz-badges">
+              <span class="card-tag font-num" id="latsol-progress-tag">SOAL 1 / 10</span>
+              <span class="tag-pill subtes" id="latsol-bab-tag">PU • Silogisme</span>
+            </div>
+          </div>
+
+          <div class="pace-bar-track">
+            <div class="pace-bar-fill" id="latsol-progress-bar" style="width:0%"></div>
+          </div>
+
+          <div id="latsol-wacana-box" class="wacana-passage-box hidden"></div>
+
+          <div class="quiz-question-bar">
+            <span class="card-tag">PILIH JAWABAN UNTUK KOREKSI INSTAN</span>
+            <button type="button" class="btn-gospeak btn-gospeak-sm" id="btn-latsol-speak-q">
+              <svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Bacakan Soal
+            </button>
+          </div>
+
+          <div class="quiz-question" id="latsol-question-text"></div>
+          <div class="quiz-options" id="latsol-options"></div>
+
+          <!-- Koreksi & Pembahasan Instan -->
+          <div id="latsol-instant-exp" class="instant-exp-box hidden" aria-live="polite">
+            <div id="latsol-exp-verdict" class="instant-verdict"></div>
+            <div class="instant-exp-tools">
+              <strong>Pembahasan &amp; Trik Cepat:</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-gospeak btn-gospeak-sm" id="btn-latsol-speak-exp">Dengarkan</button>
+                <button type="button" class="btn-chip" id="btn-latsol-ask-ai">Tanya AI</button>
+                <button type="button" class="btn-chip" id="btn-latsol-save-err">+ Catat ke Error Log</button>
+              </div>
+            </div>
+            <div id="latsol-exp-body" class="sol-box-text"></div>
+          </div>
+
+          <div class="quiz-footer" style="justify-content:flex-end;margin-top:12px;">
+            <button type="button" class="btn-primary-grad" id="btn-latsol-next" disabled>Soal Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP SELESAI BAB -->
+      <div id="belajar-step-done" class="hidden">
+        <div class="bento-card" style="text-align:center;padding:24px 18px;">
+          <span class="card-tag">SESI LATSOL BAB SELESAI</span>
+          <div class="font-num gm-big-score" id="latsol-done-score" style="font-size:2rem;margin:8px 0;">0 / 10 (0%)</div>
+          <p class="card-sub" id="latsol-done-sub" style="margin-bottom:16px;"></p>
+          <div class="byok-actions" style="justify-content:center;">
+            <button type="button" class="btn-primary-grad" id="btn-latsol-done-more">Latih 10 Soal Lagi di Bab Ini &rarr;</button>
+            <button type="button" class="btn-secondary" id="btn-latsol-done-materi">Kembali ke Materi</button>
+            <button type="button" class="btn-secondary" id="btn-latsol-done-list">Pilih Bab Lain</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: MODE DRILLING (10 SOAL SANTAI TANPA TIMER + RAPOR DRILLING)
+         =================================================================== -->
+    <section id="view-drilling" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Mode Drilling (10 Soal Tanpa Timer)</h2>
+      </div>
+
+      <!-- SETUP DRILLING -->
+      <div id="drilling-setup">
+        <div class="bento-card drilling-mix-banner">
+          <div>
+            <span class="card-tag">TANPA TIMER • PRIORITAS SOAL BELUM DIKUASAI</span>
+            <h3 class="card-title" style="margin-top:4px;">Drilling Campuran (Acak Lintas 7 Subtes)</h3>
+            <p class="card-sub" id="drilling-mix-meta">10 soal pilihan tanpa hitung mundur agar kamu fokus melatih ketelitian konsep.</p>
+          </div>
+          <button type="button" class="btn-primary-grad" id="btn-start-drilling-mix">Mulai Drilling Campuran (10 Soal) &rarr;</button>
+        </div>
+
+        <div class="arena-section-head" style="margin-top:14px;">
+          <span class="card-tag">PILIH DRILLING PER SUBTES (MASING-MASING 10 SOAL)</span>
+        </div>
+        <div id="drilling-subtes-grid" class="drilling-subtes-grid"></div>
+      </div>
+
+      <!-- ACTIVE DRILLING (10 SOAL TANPA WAKTU) -->
+      <div id="drilling-active" class="bento-card hidden">
+        <div class="quiz-top-meta">
+          <div class="quiz-badges">
+            <span class="card-tag font-num" id="drilling-q-progress">SOAL 1 / 10</span>
+            <span class="tag-pill subtes" id="drilling-q-subtes">PK</span>
+          </div>
+          <span class="calm-notimer-pill">
+            <svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Fokus Konsep • Tanpa Timer
+          </span>
+        </div>
+
+        <div class="pace-bar-track">
+          <div class="pace-bar-fill" id="drilling-progress-bar" style="width:10%"></div>
+        </div>
+
+        <div id="drilling-wacana-box" class="wacana-passage-box hidden"></div>
+
+        <div class="quiz-question-bar">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="card-tag">PERTANYAAN DRILLING</span>
+            <button type="button" class="btn-chip" id="btn-drilling-toggle-tip">Petunjuk Awal</button>
+          </div>
+          <button type="button" class="btn-gospeak btn-gospeak-sm" id="btn-drilling-speak-q">
+            <svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Bacakan Soal
+          </button>
+        </div>
+
+        <div id="drilling-tip-box" class="first-step-bubble hidden" style="margin-bottom:12px;">
+          <p class="bubble-text" id="drilling-tip-text"></p>
+        </div>
+
+        <div class="quiz-question" id="drilling-question-text"></div>
+        <div class="quiz-options" id="drilling-options"></div>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn-secondary" id="btn-drilling-quit">Selesai Lebih Awal</button>
+          <button type="button" class="btn-primary-grad" id="btn-drilling-next" disabled>Simpan &amp; Soal Berikutnya &rarr;</button>
+        </div>
+      </div>
+
+      <!-- KARTU RAPOR DRILLING -->
+      <div id="drilling-report" class="hidden">
+        <div class="bento-card rapor-hero-card">
+          <div class="card-head" style="margin-bottom:10px;">
+            <div>
+              <span class="card-tag">KARTU RAPOR DRILLING</span>
+              <div class="font-num rapor-big-score" id="drilling-rapor-score">8/10 — 80%</div>
+              <div class="muted" id="drilling-rapor-sub">Subtes: Campuran</div>
+            </div>
+            <button type="button" class="btn-primary-grad" id="btn-drilling-again">Drilling 10 Soal Lagi &rarr;</button>
+          </div>
+
+          <div class="gm-reaction-hero" style="margin-bottom:12px;">
+            <div id="drilling-rapor-avatar" class="gm-popup-avatar" aria-hidden="true"></div>
+            <div style="flex:1;">
+              <div class="rapor-reaction-text" id="drilling-rapor-reaction"></div>
+              <button type="button" class="btn-chip" id="btn-drilling-rapor-speak" style="margin-top:8px;">Dengar Evaluasi Maskot</button>
+            </div>
+          </div>
+
+          <div class="rapor-numbers-section">
+            <div class="rapor-num-label">Nomor Soal Salah (Klik untuk Pelajari Ulang Pembahasannya):</div>
+            <div id="drilling-wrong-numbers" class="drill-num-strip"></div>
+
+            <div class="rapor-num-label" style="margin-top:10px;">Semua Nomor Sesi Ini (1–10):</div>
+            <div id="drilling-all-numbers" class="drill-num-strip"></div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-secondary btn-sm" id="btn-drilling-change-sub">Ganti Subtes Drilling</button>
+          </div>
+        </div>
+
+        <!-- Detail Pembahasan Nomor yang Diklik -->
+        <div id="drilling-review-detail" class="bento-card"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SUB-VIEW: FLASHCARD 3D FLIP SNBT (BERANDA | FLASHCARD | PROGRES)
+         =================================================================== -->
+    <section id="view-flashcard" class="app-view">
+      <div class="subview-header">
+        <button type="button" class="btn-back" data-view="arena">&larr; Arena</button>
+        <h2>Flashcard 3D SNBT</h2>
+      </div>
+
+      <!-- Navigasi Utama Flashcard (Beranda | Flashcard | Progres) -->
+      <div class="fc-top-nav" role="tablist" aria-label="Navigasi Flashcard">
+        <button type="button" class="fc-nav-btn js-fc-subtab active" data-fctab="home">Beranda</button>
+        <button type="button" class="fc-nav-btn js-fc-subtab" data-fctab="study">Flashcard</button>
+        <button type="button" class="fc-nav-btn js-fc-subtab" data-fctab="progress">Progres</button>
+      </div>
+
+      <!-- PANE 1: DASHBOARD / BERANDA FLASHCARD -->
+      <div id="fc-pane-home">
+        <div class="fc-kpi-grid">
+          <div class="bento-card fc-kpi-card">
+            <span class="muted">Daily Streak</span>
+            <strong class="font-num fc-kpi-val txt-red" id="fc-home-streak">0 Hari</strong>
+            <span class="muted" style="font-size:0.74rem;">Hari beruntun</span>
+          </div>
+          <div class="bento-card fc-kpi-card">
+            <span class="muted">Total Hafal</span>
+            <strong class="font-num fc-kpi-val" id="fc-home-mastered">0/1000</strong>
+            <span class="muted" style="font-size:0.74rem;">Kartu dikuasai</span>
+          </div>
+          <button type="button" class="bento-card fc-kpi-card fc-kpi-btn" id="btn-fc-home-to-prog">
+            <span class="muted">Analisis</span>
+            <strong class="font-num fc-kpi-val txt-amber" id="fc-home-ability" style="font-size:1rem;">0/10 Kartu</strong>
+            <span class="muted" id="fc-home-ability-sub" style="font-size:0.74rem;">Minimal 10 kartu</span>
+          </button>
+        </div>
+
+        <div class="arena-section-head" style="margin-top:8px;">
+          <span class="card-tag">DAFTAR DECK / KATEGORI MATERI SNBT</span>
+        </div>
+        <div id="fc-home-deck-list" class="chapters-bento-grid"></div>
+      </div>
+
+      <!-- PANE 2: PERSIAPAN DETAIL DECK & SESI 3D FLIP -->
+      <div id="fc-pane-study" class="hidden">
+        <!-- 2A. Halaman Persiapan / Detail Deck -->
+        <div id="fc-deck-prep">
+          <div class="bento-card">
+            <div class="materi-top-bar">
+              <button type="button" class="btn-secondary btn-sm" id="btn-fc-back-decks">&larr; Semua Deck</button>
+              <span class="subtes-icon-box chapter-sub-pill" id="fc-prep-deck-code">PU</span>
+            </div>
+            <h3 class="materi-main-title" id="fc-prep-deck-title">Penalaran Umum</h3>
+            <p class="card-sub" id="fc-prep-deck-meta" style="margin-bottom:14px;">Tahap 1 • 0/143 kartu sudah hafal</p>
+
+            <!-- Target Harian (Bisa Diubah User, Default 20) + Progress Bar -->
+            <div class="fc-daily-box">
+              <div class="fc-daily-head">
+                <div>
+                  <div class="card-tag">TARGET HARIAN FLASHCARD</div>
+                  <div class="muted font-num" id="fc-daily-progress-text" style="margin-top:4px;font-weight:700;color:var(--ink);">Sudah dipelajari hari ini 0/20 (0%)</div>
+                </div>
+                <div class="fc-target-stepper">
+                  <button type="button" class="btn-chip" id="btn-fc-target-minus" aria-label="Kurangi Target">&minus;</button>
+                  <input type="number" id="fc-daily-target-input" class="bento-input fc-target-num font-num" min="5" max="200" value="20" aria-label="Target Harian Kartu">
+                  <button type="button" class="btn-chip" id="btn-fc-target-plus" aria-label="Tambah Target">+</button>
+                </div>
+              </div>
+              <div class="progress-track" style="margin:10px 0 8px;">
+                <div class="progress-fill-grad" id="fc-daily-progress-bar" style="width:0%"></div>
+              </div>
+              <div class="tag-row">
+                <span class="muted" style="font-size:0.75rem;">Preset cepat:</span>
+                <button type="button" class="btn-chip js-fc-target-preset" data-val="10">10</button>
+                <button type="button" class="btn-chip js-fc-target-preset" data-val="20">20</button>
+                <button type="button" class="btn-chip js-fc-target-preset" data-val="30">30</button>
+                <button type="button" class="btn-chip js-fc-target-preset" data-val="50">50</button>
+              </div>
+            </div>
+
+            <!-- Filter Sub-Materi (Chip Topik termasuk Semua) -->
+            <div style="margin:14px 0 6px;">
+              <div class="card-tag" style="margin-bottom:8px;">FILTER SUB-MATERI</div>
+              <div id="fc-submateri-chips" class="pill-bar" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+
+          <!-- 4 Mode Belajar -->
+          <div class="arena-section-head">
+            <span class="card-tag">PILIH MODE BELAJAR FLASHCARD</span>
+          </div>
+          <div class="fc-modes-grid">
+            <button type="button" class="bento-card fc-mode-card highlight-hub-card" id="btn-fc-mode-learn">
+              <span class="tile-icon bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+              <div>
+                <div class="fc-mode-title">Mulai Belajar</div>
+                <div class="card-sub" id="fc-mode-learn-sub">Sesi flashcard sesuai filter topik &amp; target harian.</div>
+              </div>
+            </button>
+
+            <button type="button" class="bento-card fc-mode-card" id="btn-fc-mode-quiz10">
+              <span class="tile-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <div>
+                <div class="fc-mode-title">Kuis 10 Soal</div>
+                <div class="card-sub">Latihan cepat 10 kartu acak dari filter aktif.</div>
+              </div>
+            </button>
+
+            <button type="button" class="bento-card fc-mode-card" id="btn-fc-mode-wrong">
+              <span class="tile-icon bg-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+              <div>
+                <div class="fc-mode-title">Ulang yang Salah</div>
+                <div class="card-sub" id="fc-mode-wrong-count">0 kartu salah / belum yakin</div>
+              </div>
+            </button>
+
+            <button type="button" class="bento-card fc-mode-card" id="btn-fc-mode-mix">
+              <span class="tile-icon bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+              <div>
+                <div class="fc-mode-title">Mode Campuran</div>
+                <div class="card-sub">Acak kartu lintas seluruh 7 subtes &amp; semua topik.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2B. Sesi Interaksi Flashcard 3D Flip -->
+        <div id="fc-session-stage" class="hidden">
+          <div class="bento-card" style="padding:14px 16px;margin-bottom:12px;">
+            <div class="quiz-top-meta" style="margin-bottom:6px;">
+              <button type="button" class="btn-secondary btn-sm" id="btn-fc-exit-session">&larr; Detail Deck</button>
+              <div class="quiz-badges">
+                <span class="tag-pill subtes" id="fc-session-mode-pill">Mulai Belajar</span>
+                <span class="card-tag font-num" id="fc-session-counter">Kartu 1 / 20</span>
+              </div>
+            </div>
+            <div class="pace-bar-track" style="margin-bottom:0;">
+              <div class="pace-bar-fill" id="fc-session-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Kartu 3D Horizontal Flip (180 derajat) -->
+          <div class="fc-scene">
+            <div id="fc-card-inner" class="fc-card-inner">
+              <!-- SISI DEPAN KARTU -->
+              <div class="fc-card-face fc-face-front bento-card">
+                <div class="fc-card-face-head">
+                  <span class="tag-pill subtes" id="fc-front-subtag">PU • Silogisme</span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="chapter-count-pill font-num" id="fc-front-daily-ind">Hari ini: 1/20</span>
+                    <button type="button" class="btn-chip hidden" id="btn-fc-peek-back">Pembahasan &rarr;</button>
+                  </div>
+                </div>
+                <div class="fc-front-q" id="fc-front-question"></div>
+                <div class="fc-options-label">Pilih jawaban (A / B / C) untuk membalik kartu:</div>
+                <div id="fc-front-options" class="fc-options-list"></div>
+              </div>
+
+              <!-- SISI BELAKANG KARTU -->
+              <div class="fc-card-face fc-face-back bento-card">
+                <div class="fc-card-face-head">
+                  <span class="card-tag">SISI BELAKANG • PEMBAHASAN</span>
+                  <button type="button" class="btn-chip" id="btn-fc-peek-front">&larr; Lihat Soal</button>
+                </div>
+                <div id="fc-back-verdict" class="instant-verdict"></div>
+
+                <div class="fc-back-answer-box">
+                  <div class="fc-back-kicker">JAWABAN YANG BENAR</div>
+                  <div id="fc-back-answer" class="fc-back-answer-text"></div>
+                </div>
+
+                <div class="fc-back-block">
+                  <div class="fc-back-kicker">PENJELASAN SINGKAT</div>
+                  <div id="fc-back-exp" class="fc-back-body"></div>
+                </div>
+
+                <div class="fc-back-example-box">
+                  <div class="fc-back-kicker">CONTOH KALIMAT / PENGGUNAAN</div>
+                  <div id="fc-back-example" class="fc-back-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Tombol Aksi (Muncul Setelah Kartu Berputar 180°) -->
+          <div id="fc-post-flip-actions" class="fc-action-bar hidden">
+            <button type="button" class="btn-secondary" id="btn-fc-prev">&larr; Sebelumnya</button>
+            <button type="button" class="btn-fc-unsure" id="btn-fc-unsure">Belum yakin</button>
+            <button type="button" class="btn-fc-mastered" id="btn-fc-mastered">Hafal</button>
+          </div>
+        </div>
+
+        <!-- 2C. Layar Selesai Sesi Flashcard -->
+        <div id="fc-session-complete" class="hidden">
+          <div class="bento-card" style="text-align:center;padding:24px 18px;">
+            <span class="card-tag">SESI FLASHCARD SELESAI</span>
+            <div class="font-num gm-big-score" id="fc-done-score" style="font-size:2rem;margin:8px 0;">0/0 (0%)</div>
+            <p class="card-sub" id="fc-done-meta" style="margin-bottom:16px;"></p>
+            <div class="byok-actions" style="justify-content:center;">
+              <button type="button" class="btn-primary-grad" id="btn-fc-done-again">Lanjut Sesi Lagi &rarr;</button>
+              <button type="button" class="btn-secondary" id="btn-fc-done-prep">Kembali ke Deck</button>
+              <button type="button" class="btn-secondary" id="btn-fc-done-prog">Lihat Progres</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: HALAMAN PROGRES & STATISTIK -->
+      <div id="fc-pane-progress" class="hidden">
+        <!-- Analisis Kemampuan -->
+        <div class="bento-card">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div>
+              <span class="card-tag">ANALISIS KEMAMPUAN</span>
+              <h3 class="card-title" style="margin-top:4px;">Akurasi Jawaban Terbaru Tiap Kartu</h3>
+            </div>
+            <span id="fc-prog-ability-badge" class="chapter-status-pill st-idle font-num">Belum Cukup Data</span>
+          </div>
+          <p class="card-sub" id="fc-prog-ability-desc" style="margin-bottom:10px;"></p>
+          <div id="fc-prog-ability-bar-wrap" class="progress-track">
+            <div id="fc-prog-ability-bar" class="progress-fill-grad" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Ringkasan 3 Metrik -->
+        <div class="stats-kpi-row" style="margin-bottom:14px;">
+          <div class="kpi-pill">
+            <span class="muted">Total Kartu Dijawab</span>
+            <strong class="font-num" id="fc-stat-answered">0 kartu</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Persentase Benar</span>
+            <strong class="txt-green font-num" id="fc-stat-accuracy">0%</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="muted">Daily Streak</span>
+            <strong class="txt-red font-num" id="fc-stat-streak">0 Hari</strong>
+          </div>
+        </div>
+
+        <!-- Daftar Progres Hafal per Deck -->
+        <div class="bento-card">
+          <h3 class="card-title" style="margin-bottom:12px;">Progres Hafal per Deck</h3>
+          <div id="fc-prog-deck-list" class="fc-prog-deck-list"></div>
+        </div>
+
+        <!-- Daftar Kartu Paling Sering Salah -->
+        <div class="bento-card">
+          <h3 class="card-title" style="margin-bottom:4px;">Kartu Paling Sering Salah</h3>
+          <p class="card-sub" style="margin-bottom:12px;">Bahan evaluasi prioritas untuk diulang di sesi berikutnya.</p>
+          <div id="fc-most-wrong-list" class="fc-wrong-list"></div>
+        </div>
+
+        <!-- Manajemen Data Lokal -->
+        <div class="bento-card">
+          <span class="card-tag">MANAJEMEN DATA LOKAL</span>
+          <h3 class="card-title" style="margin:6px 0 4px;">Profil &amp; Reset Progres Flashcard</h3>
+          <p class="card-sub" style="margin-bottom:12px;">Seluruh progres hafalan, target harian, dan streak tersimpan 100% lokal di perangkatmu.</p>
+          <div class="byok-actions">
+            <button type="button" class="btn-secondary" id="btn-fc-rename-logout">Ganti Nama / Keluar</button>
+            <button type="button" class="btn-chip btn-danger-soft" id="btn-fc-reset-progress" style="padding:10px 14px;">Reset Progres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Elemen Audio HTML5 Global Mandiri + Jembatan IFrame Cadangan Latar Belakang -->
+  <audio id="globalAudioPlayer" preload="none" playsinline hidden></audio>
+  <div id="yt-audio-bridge" class="yt-audio-bridge" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       FLOATING MINI-PLAYER MUSIK NEO-BENTO (TEPAT DI ATAS NAVIGASI BAWAH)
+       ===================================================================== -->
+  <div id="music-mini-player" class="music-mini-player" role="region" aria-label="Mini Pemutar Musik Fokus">
+    <div class="mini-music-main">
+      <div class="mini-music-left">
+        <div id="mini-music-art-wrap" class="mini-art-wrap" aria-hidden="true">
+          <img id="mini-music-art" class="mini-art-img hidden" alt="">
+          <div id="mini-music-disc" class="mini-vinyl-disc">
+            <span class="mini-vinyl-hole"></span>
+          </div>
+        </div>
+        <div class="mini-music-info">
+          <div class="mini-marquee-clip" id="mini-marquee-clip">
+            <div class="mini-music-title" id="mini-music-title">Brown Noise Fokus Dalam</div>
+          </div>
+          <div class="mini-music-sub" id="mini-music-sub">Ketuk untuk Cari Lagu Online, MP3 Lokal, &amp; Fokus Offline</div>
+        </div>
+      </div>
+      <div class="mini-music-right">
+        <div id="mini-music-eq" class="music-eq-mini" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button type="button" class="btn-mini-ctrl js-mini-ctrl" id="btn-mini-music-prev" aria-label="Lagu Sebelumnya" title="Sebelumnya">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button type="button" class="btn-mini-ctrl btn-mini-play js-mini-ctrl" id="btn-mini-music-play" aria-label="Putar Musik" title="Putar / Jeda">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button type="button" class="btn-mini-ctrl js-mini-ctrl" id="btn-mini-music-next" aria-label="Lagu Berikutnya" title="Berikutnya">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Slider Progres Durasi Langsung di Floating Mini-Player -->
+    <div class="mini-slider-row js-mini-ctrl">
+      <input type="range" id="mini-music-slider" class="mini-seek-range js-mini-ctrl" min="0" max="100" value="0" aria-label="Progres Durasi Lagu">
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING PILL DOCK — MARKAS, AI MENTOR, CENTER ORB, ARENA, PROFIL
+       ===================================================================== -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <button type="button" class="bnav-btn active" data-nav="home" data-view="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Markas</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-nav="mentor" data-view="mentor">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>AI Mentor</span>
+    </button>
+
+    <!-- Signature Center Circular Action Orb -->
+    <button type="button" class="nav-center-orb" id="nav-center-orb" data-view="belajar" aria-label="Mulai Belajar &amp; Latihan" title="Mulai Belajar &amp; Latihan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    </button>
+
+    <button type="button" class="bnav-btn" data-nav="arena" data-view="arena">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+      </svg>
+      <span>Arena</span>
+    </button>
+
+    <button type="button" class="bnav-btn" data-nav="profil" data-view="profil">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ONBOARDING PERTAMA KALI -->
+  <div id="onboarding-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div class="modal-card onboarding-card">
+      <div class="onboarding-hero">
+        <span class="onboarding-pill">SNBT GO 2027 PRO</span>
+        <h2 id="onboarding-title">Selamat Datang, Pejuang!</h2>
+        <p>Siapkan profil singkatmu dulu. Semua data tersimpan 100% di perangkat ini tanpa perlu login.</p>
+      </div>
+
+      <form id="form-onboarding" class="stack-form">
+        <div class="form-field">
+          <label for="onb-name">Nama Panggilan</label>
+          <input type="text" id="onb-name" class="bento-input" placeholder="Contoh: Raka / Nadia" required autocomplete="off">
+        </div>
+
+        <div class="form-field">
+          <label>Pilih Avatar Favoritmu</label>
+          <div class="avatar-picker-grid" id="onb-avatar-picker"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="onb-campus">Target Kampus Impian</label>
+            <input type="text" id="onb-campus" class="bento-input" placeholder="Contoh: ITB, UI, UGM, ITS" required>
+          </div>
+          <div class="form-field">
+            <label for="onb-major">Jurusan Impian</label>
+            <input type="text" id="onb-major" class="bento-input" placeholder="Contoh: STEI-R, Kedokteran" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-grad btn-lg">Mulai Perjuangan SNBT 2027 &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: + Catat Latihan Soal -->
+  <div id="practice-log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="prac-modal-title">
+    <div class="modal-card compact-modal">
+      <div class="card-head">
+        <span class="card-tag" id="prac-modal-title">CATAT LATIHAN SOAL</span>
+        <button type="button" class="btn-chip" id="btn-close-practice">Tutup</button>
+      </div>
+      <form id="form-practice-log" class="stack-form">
+        <div class="form-field">
+          <label for="prac-subtes">Subtes UTBK</label>
+          <select id="prac-subtes" class="bento-input" required>
+            <option value="PK">PK — Pengetahuan Kuantitatif</option>
+            <option value="PM">PM — Penalaran Matematika</option>
+            <option value="PU">PU — Penalaran Umum</option>
+            <option value="PPU">PPU — Pengetahuan &amp; Pemahaman Umum</option>
+            <option value="PBM">PBM — Pemahaman Bacaan &amp; Menulis</option>
+            <option value="LBI">LBI — Literasi Bahasa Indonesia</option>
+            <option value="LBE">LBE — Literasi Bahasa Inggris</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="prac-total">Total Soal</label>
+            <input type="number" id="prac-total" class="bento-input" min="1" max="500" value="20" required>
+          </div>
+          <div class="form-field">
+            <label for="prac-correct">Jumlah Benar</label>
+            <input type="number" id="prac-correct" class="bento-input" min="0" max="500" value="15" required>
+          </div>
+          <div class="form-field">
+            <label for="prac-wrong">Jumlah Salah</label>
+            <input type="number" id="prac-wrong" class="bento-input" min="0" max="500" value="5" required>
+          </div>
+          <div class="form-field">
+            <label for="prac-date">Tanggal</label>
+            <input type="date" id="prac-date" class="bento-input" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="prac-source">Sumber Latihan (Opsional)</label>
+          <input type="text" id="prac-source" class="bento-input" placeholder="Contoh: TO SNBT #3 / Bank Soal PK">
+        </div>
+        <button type="submit" class="btn-primary-grad">Simpan Statistik Soal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Manual Log Study Hours -->
+  <div id="manual-log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="modal-card compact-modal">
+      <div class="card-head">
+        <span class="card-tag" id="manual-modal-title">LOG JAM BELAJAR OFFLINE</span>
+        <button type="button" class="btn-chip" id="btn-close-manual">Tutup</button>
+      </div>
+      <form id="form-manual-log" class="stack-form">
+        <div class="form-field">
+          <label for="manual-subtes">Subtes yang Dipelajari</label>
+          <select id="manual-subtes" class="bento-input">
+            <option value="PK">PK — Pengetahuan Kuantitatif (Berat)</option>
+            <option value="PM">PM — Penalaran Matematika (Berat)</option>
+            <option value="PU">PU — Penalaran Umum (Berat)</option>
+            <option value="LBE">LBE — Literasi Bahasa Inggris (Ringan)</option>
+            <option value="LBI">LBI — Literasi Bahasa Indonesia (Ringan)</option>
+            <option value="PPU">PPU — Pengetahuan &amp; Pemahaman Umum (Ringan)</option>
+            <option value="PBM">PBM — Pemahaman Bacaan &amp; Menulis (Ringan)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="manual-minutes">Durasi (Menit)</label>
+          <input type="number" id="manual-minutes" class="bento-input" min="5" max="480" value="25" required>
+          <div class="preset-row">
+            <button type="button" class="btn-chip manual-preset" data-mins="25">+25m</button>
+            <button type="button" class="btn-chip manual-preset" data-mins="50">+50m</button>
+            <button type="button" class="btn-chip manual-preset" data-mins="90">+90m</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-grad">Tambahkan ke Target Harian</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Review Error Log Flashcard -->
+  <div id="review-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal-card">
+      <div class="card-head">
+        <span class="card-tag" id="review-modal-title">REVIEW ERROR LOG</span>
+        <button type="button" class="btn-chip" id="btn-close-review">Tutup</button>
+      </div>
+      <div id="review-card-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Transisi Auto-Shift Jadwal Belajar Otomatis -->
+  <div id="schedule-transition-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sch-trans-title">
+    <div class="modal-card compact-modal" style="text-align: center;">
+      <div class="card-tag" style="margin-bottom: 6px;">CHIME TRANSISI JADWAL</div>
+      <h3 class="card-title" id="sch-trans-title" style="margin-bottom: 8px;">Waktu Blok Selesai!</h3>
+      <p class="muted" id="sch-trans-desc" style="margin: 0 0 10px;"></p>
+      <div class="pace-info-box font-num" id="sch-trans-countdown" style="font-weight: 700;">Pindah otomatis dalam 3 detik...</div>
+      <div class="stack-form" style="margin-top: 12px;">
+        <button type="button" class="btn-primary-grad" id="btn-sch-trans-now">Lanjut Sekarang &rarr;</button>
+        <button type="button" class="btn-secondary" id="btn-sch-trans-stop">Hentikan Mode Terjadwal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BOTTOM SHEET: PEMUTAR MUSIK OPEN-SOURCE (PIPED + INVIDIOUS + HTML5 AUDIO) -->
+  <div id="music-sheet-modal" class="modal-backdrop sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-music-title">
+    <div class="music-bottom-sheet">
+      <div class="sheet-drag-handle" aria-hidden="true"></div>
+      <div class="card-head" style="margin-bottom:10px;">
+        <span class="card-tag" id="sheet-music-tag">PEMUTAR MUSIK</span>
+        <button type="button" class="btn-chip" id="btn-close-music-sheet">Tutup &darr;</button>
+      </div>
+
+      <!-- Visual Cover Art / Piringan Berputar + Equalizer Merah-Oranye -->
+      <div class="music-turntable-stage">
+        <div id="sheet-music-disc" class="vinyl-disc-lg" aria-hidden="true">
+          <img id="sheet-music-art" class="sheet-art-img hidden" alt="">
+          <div class="vinyl-groove g1"></div>
+          <div class="vinyl-groove g2"></div>
+          <div class="vinyl-label" id="sheet-vinyl-label">
+            <span>SNBT GO</span>
+            <span class="vinyl-hole-lg"></span>
+          </div>
+        </div>
+        <div class="music-stage-meta">
+          <h3 class="sheet-track-title" id="sheet-music-title">Brown Noise Fokus Dalam</h3>
+          <p class="muted" id="sheet-music-sub" style="margin:2px 0 10px;">Web Audio Offline • Redam Kebisingan</p>
+          <div id="sheet-music-eq" class="music-eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator YouTube IFrame Fallback Player (Aktif Otomatis Hanya Jika Direct Stream Sibuk) -->
+      <div id="yt-fallback-wrap" class="yt-fallback-wrap hidden">
+        <div class="yt-fallback-head" style="margin-bottom:0;">
+          <span class="yt-fallback-badge">Mode Stream Cadangan YouTube Aktif</span>
+          <span class="muted" style="font-size:0.72rem;">Tetap berjalan saat panel ditutup</span>
+        </div>
+      </div>
+
+      <!-- Seek Bar Durasi -->
+      <div id="music-seek-wrap" class="music-seek-wrap hidden">
+        <span class="font-num music-time-txt" id="music-time-cur">00:00</span>
+        <input type="range" id="music-seek-slider" class="music-range" min="0" max="100" value="0">
+        <span class="font-num music-time-txt" id="music-time-dur">00:00</span>
+      </div>
+
+      <!-- Transport & Volume -->
+      <div class="music-transport-row">
+        <button type="button" class="btn-secondary btn-sm" id="btn-sheet-prev">&larr; Prev</button>
+        <button type="button" class="btn-primary-grad" id="btn-sheet-play">Putar Sekarang</button>
+        <button type="button" class="btn-secondary btn-sm" id="btn-sheet-next">Next &rarr;</button>
+      </div>
+
+      <div class="music-vol-row">
+        <span class="muted" style="font-weight:700;">Volume</span>
+        <input type="range" id="music-vol-slider" class="music-range" min="0" max="100" value="65">
+        <span class="font-num" id="music-vol-label" style="min-width:38px;text-align:right;font-weight:700;">65%</span>
+      </div>
+
+      <!-- Sleep Timer -->
+      <div class="music-sleep-row">
+        <span class="muted" style="font-size:0.78rem;font-weight:700;">Sleep (<span id="music-sleep-status">Off</span>):</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="btn-chip js-music-sleep active-gold" data-mins="0">Off</button>
+          <button type="button" class="btn-chip js-music-sleep" data-mins="15">15m</button>
+          <button type="button" class="btn-chip js-music-sleep" data-mins="25">25m</button>
+          <button type="button" class="btn-chip js-music-sleep" data-mins="45">45m</button>
+        </div>
+      </div>
+
+      <!-- 3 Tab Sumber Audio Mandiri -->
+      <div class="music-source-tabs music-tabs-3" role="tablist" aria-label="Sumber Musik">
+        <button type="button" class="music-tab-btn js-music-tab active" data-tab="online">Cari Lagu</button>
+        <button type="button" class="music-tab-btn js-music-tab" data-tab="local">MP3 Lokal</button>
+        <button type="button" class="music-tab-btn js-music-tab" data-tab="ambient">Fokus Offline</button>
+      </div>
+
+      <!-- PANE 1: CARI LAGU (ONLINE FULL KATALOG PIPED + INVIDIOUS + ANTREAN PLAYLIST) -->
+      <div id="music-pane-online" class="music-source-pane">
+        <form id="online-search-form" class="music-search-bar">
+          <input type="search" id="online-search-input" class="bento-input" placeholder="Cari judul lagu atau artis (Hindia, Tulus, Lo-Fi, Anime)..." autocomplete="off">
+          <button type="submit" class="btn-primary-grad btn-sm" id="btn-online-search">Cari</button>
+        </form>
+
+        <!-- Chip Rekomendasi Cepat -->
+        <div class="music-quick-chips" id="online-quick-chips">
+          <button type="button" class="btn-chip js-online-chip active-gold" data-q="Lo-Fi Beats Study">Lo-Fi Beats</button>
+          <button type="button" class="btn-chip js-online-chip" data-q="Lagu Pop Indonesia Hits">Pop Indo Hits</button>
+          <button type="button" class="btn-chip js-online-chip" data-q="Anime Chill Lofi">Anime Chill</button>
+          <button type="button" class="btn-chip js-online-chip" data-q="Musik Fokus Belajar Instrumental">Musik Fokus Belajar</button>
+        </div>
+
+        <!-- Sub-Bar Hasil Pencarian vs Antrean Playlist (Queue) -->
+        <div class="online-subview-bar">
+          <button type="button" class="online-subtab active" id="btn-subtab-results">Hasil Pencarian</button>
+          <button type="button" class="online-subtab" id="btn-subtab-queue">Antrean (<span id="online-queue-count" class="font-num">0</span>)</button>
+        </div>
+
+        <div id="online-status" class="music-api-status hidden"></div>
+
+        <!-- Daftar Hasil Pencarian -->
+        <div id="online-results-list" class="music-results-scroll"></div>
+
+        <!-- Daftar Antrean Playlist (Queue) -->
+        <div id="online-queue-wrap" class="hidden">
+          <div class="queue-toolbar" id="online-queue-toolbar">
+            <span class="muted" style="font-size:0.75rem;font-weight:700;">Otomatis lanjut memutar lagu berikutnya di antrean</span>
+            <button type="button" class="btn-chip btn-danger-soft" id="btn-clear-queue" style="padding:3px 9px;font-size:0.72rem;">Bersihkan</button>
+          </div>
+          <div id="online-queue-list" class="music-results-scroll"></div>
+        </div>
+      </div>
+
+      <!-- PANE 2: MP3 LOKAL -->
+      <div id="music-pane-local" class="music-source-pane hidden">
+        <label class="btn-primary-grad file-label" style="width:100%;margin-bottom:10px;">
+          Pilih File Audio / MP3 dari Penyimpanan HP
+          <input type="file" id="music-file-input" accept="audio/*" multiple hidden>
+        </label>
+        <div id="music-local-list" class="music-results-scroll"></div>
+      </div>
+
+      <!-- PANE 3: SUARA FOKUS OFFLINE (WEB AUDIO API TANPA KUOTA) -->
+      <div id="music-pane-ambient" class="music-source-pane hidden">
+        <div class="ambient-preset-grid">
+          <button type="button" class="ambient-card js-ambient-preset" data-preset="rain">
+            <span class="ambient-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13v8"/><path d="M8 13v8"/><path d="M12 15v8"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg></span>
+            <div>
+              <div class="ambient-name">Hujan Ringan</div>
+              <div class="muted">Rintik hujan stabil menenangkan pikiran (100% Offline)</div>
+            </div>
+          </button>
+          <button type="button" class="ambient-card js-ambient-preset active" data-preset="brown">
+            <span class="ambient-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div>
+              <div class="ambient-name">Brown Noise</div>
+              <div class="muted">Frekuensi rendah hangat peredam bising sekitar (0 Kuota)</div>
+            </div>
+          </button>
+          <button type="button" class="ambient-card js-ambient-preset" data-preset="drone">
+            <span class="ambient-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0 2 3 2 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg></span>
+            <div>
+              <div class="ambient-name">Ambient Fokus</div>
+              <div class="muted">Gelombang harmonik lembut untuk konsentrasi belajar</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POP-UP: REAKSI AI MENTOR SETELAH MINI-GAME -->
+  <div id="game-mentor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gm-popup-title">
+    <div class="modal-card compact-modal game-reaction-card">
+      <div class="card-head" style="margin-bottom:8px;">
+        <span class="card-tag" id="gm-popup-title">REAKSI AI MENTOR</span>
+        <button type="button" class="btn-chip" id="btn-gm-close">Tutup</button>
+      </div>
+      <div class="gm-reaction-hero">
+        <div id="gm-popup-avatar" class="gm-popup-avatar" aria-hidden="true"></div>
+        <div class="gm-score-summary">
+          <div class="font-num gm-big-score" id="gm-popup-score">0 pts</div>
+          <div class="muted font-num" id="gm-popup-best">Rekor Terbaik: 0 pts</div>
+        </div>
+      </div>
+      <div class="gm-speech-box" id="gm-popup-text"></div>
+      <div class="byok-actions" style="justify-content:space-between;margin-top:12px;">
+        <button type="button" class="btn-chip" id="btn-gm-speak">Dengar Reaksi</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary btn-sm" id="btn-gm-arena">Ke Arena</button>
+          <button type="button" class="btn-primary-grad btn-sm" id="btn-gm-replay">Main Lagi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BAR: VOICE TUTOR "GOSPEAK" -->
+  <div id="gospeak-live-bar" class="gospeak-live-bar hidden" role="region" aria-label="Kontrol Suara GOSpeak">
+    <div class="gospeak-bar-left">
+      <div class="gospeak-wave" id="gospeak-wave" aria-hidden="true">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+      </div>
+      <div class="gospeak-bar-meta">
+        <span class="gospeak-lang-pill font-num" id="gospeak-bar-lang">id-ID • 1.00x</span>
+        <span class="gospeak-bar-title" id="gospeak-bar-status">GOSpeak sedang membacakan...</span>
+      </div>
+    </div>
+    <div class="gospeak-bar-actions">
+      <button type="button" class="btn-chip js-gospeak-rate" data-rate="1">1.0x</button>
+      <button type="button" class="btn-chip js-gospeak-rate" data-rate="1.25">1.25x</button>
+      <button type="button" class="btn-chip active-gold" id="btn-gospeak-pause">Jeda</button>
+      <button type="button" class="btn-chip btn-danger-soft" id="btn-gospeak-stop">Stop</button>
+    </div>
+  </div>
+
+  <!-- FLOATING AI BUBBLE KONTEKSTUAL (AKTIF DI SELURUH HALAMAN BELAJAR & MARKAS) -->
+  <button type="button" id="contextual-ai-fab" class="contextual-ai-fab" aria-label="Buka Asisten AI Kontekstual">
+    <span id="ai-fab-mascot" class="ai-fab-mascot" aria-hidden="true"></span>
+    <span id="ai-fab-label" class="ai-fab-label">Tanya AI</span>
+  </button>
+
+  <!-- POP-UP MINI CHAT DRAWER AI BUBBLE (TANPA MENINGGALKAN MATERI / SOAL) -->
+  <div id="ai-bubble-drawer" class="modal-backdrop ab-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ab-drawer-title">
+    <div class="ai-bubble-sheet">
+      <div class="ab-sheet-head">
+        <div class="ab-head-left">
+          <div id="ab-avatar-stage" class="ab-avatar-stage" aria-hidden="true"></div>
+          <div>
+            <div class="ab-title-row">
+              <strong id="ab-drawer-title">AI Tutor Kontekstual</strong>
+              <span id="ab-emotion-pill" class="mentor-emotion-pill emo-polos">Mode Polos</span>
+            </div>
+            <div class="ab-mode-pills" role="group" aria-label="Mode Kepribadian AI">
+              <button type="button" class="ab-mode-pill js-ab-mode active" data-mode="selaw">Selaw</button>
+              <button type="button" class="ab-mode-pill js-ab-mode" data-mode="keras">Keras</button>
+              <button type="button" class="ab-mode-pill js-ab-mode" data-mode="lantam">Lantam</button>
+            </div>
+          </div>
+        </div>
+        <div class="ab-head-actions">
+          <button type="button" class="btn-chip" id="btn-ab-autospeak">Suara: ON</button>
+          <button type="button" class="btn-chip" id="btn-ab-clear" title="Bersihkan obrolan mini">Reset</button>
+          <button type="button" class="btn-chip btn-danger-soft" id="btn-ab-close">Tutup &times;</button>
+        </div>
+      </div>
+
+      <div id="ab-context-badge" class="ab-context-strip"></div>
+      <div id="ab-quick-chips" class="ab-chips-row"></div>
+      <div id="ab-chat-list" class="ab-chat-list" aria-live="polite"></div>
+
+      <form id="ab-chat-form" class="ab-composer">
+        <input type="text" id="ab-chat-input" class="bento-input" placeholder="Tanya rumus bagian ini atau minta petunjuk langkah pertama..." autocomplete="off">
+        <button type="submit" class="btn-primary-grad btn-sm" id="btn-ab-send">Tanya</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI MANAJEMEN DATA FLASHCARD (GANTI NAMA / RESET PROGRES) -->
+  <div id="fc-manage-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fc-manage-modal-title">
+    <div class="modal-card compact-modal">
+      <div class="card-head" style="margin-bottom:10px;">
+        <span class="card-tag" id="fc-manage-modal-title">MANAJEMEN DATA LOKAL</span>
+        <button type="button" class="btn-chip" id="btn-fc-modal-close">Tutup</button>
+      </div>
+
+      <div id="fc-modal-rename-pane" class="hidden">
+        <form id="form-fc-rename" class="stack-form">
+          <div class="form-field">
+            <label for="fc-rename-input">Ganti Nama Panggilan</label>
+            <input type="text" id="fc-rename-input" class="bento-input" placeholder="Masukkan nama baru..." required autocomplete="off">
+          </div>
+          <div class="byok-actions">
+            <button type="submit" class="btn-primary-grad">Simpan Nama Baru</button>
+            <button type="button" class="btn-secondary" id="btn-fc-logout-profile">Keluar &amp; Ganti Profil</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="fc-modal-reset-pane" class="hidden">
+        <p class="card-sub" style="margin-bottom:14px;color:var(--ink);">
+          Yakin ingin menghapus seluruh progres hafalan, streak harian, dan riwayat kartu salah Flashcard? Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <div class="byok-actions">
+          <button type="button" class="btn-secondary" id="btn-fc-cancel-reset">Batal</button>
+          <button type="button" class="btn-primary-grad" id="btn-fc-confirm-reset">Ya, Reset Progres</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <datalist id="nine-router-models-list"></datalist>
+  <div id="hud-toast" class="hud-toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="js/storage.js?v=2027pro21"></script>
+  <script defer src="js/data.js?v=2027pro21"></script>
+  <script defer src="js/banks/pu.js?v=2027pro21"></script>
+  <script defer src="js/banks/ppu.js?v=2027pro21"></script>
+  <script defer src="js/banks/pbm.js?v=2027pro21"></script>
+  <script defer src="js/banks/pk.js?v=2027pro21"></script>
+  <script defer src="js/banks/lit_indo.js?v=2027pro21"></script>
+  <script defer src="js/banks/lit_ing.js?v=2027pro21"></script>
+  <script defer src="js/banks/pm.js?v=2027pro21"></script>
+  <script defer src="js/soal_master.js?v=2027pro21"></script>
+  <script defer src="js/gospeak.js?v=2027pro21"></script>
+  <script defer src="js/aimentor.js?v=2027pro21"></script>
+  <script defer src="js/aibubble.js?v=2027pro21"></script>
+  <script defer src="js/belajar_drill.js?v=2027pro21"></script>
+  <script defer src="js/flashcard.js?v=2027pro21"></script>
+  <script defer src="js/musicplayer.js?v=2027pro21"></script>
+  <script defer src="js/gamesfx.js?v=2027pro21"></script>
+  <script defer src="js/arenagames.js?v=2027pro21"></script>
+  <script defer src="js/pomodoro.js?v=2027pro21"></script>
+  <script defer src="js/formulas.js?v=2027pro21"></script>
+  <script defer src="js/errorlog.js?v=2027pro21"></script>
+  <script defer src="js/quiz.js?v=2027pro21"></script>
+  <script defer src="js/speeddrill.js?v=2027pro21"></script>
+  <script defer src="js/schedule.js?v=2027pro21"></script>
+  <script defer src="js/app.js?v=2027pro21"></script>
+</body>
+</html>
