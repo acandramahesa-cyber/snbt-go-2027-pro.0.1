@@ -24,34 +24,111 @@ const stringsXml = `<?xml version='1.0' encoding='utf-8'?>
 `;
 fs.writeFileSync(path.join(valuesDir, 'strings.xml'), stringsXml, 'utf8');
 
-// 2. Set statusBar & primary colors to GO Red (#DC2626)
+// 2. Set statusBar, splash background (#FAF8F5), & primary colors
 const colorsXml = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#DC2626</color>
     <color name="colorPrimaryDark">#B91C1C</color>
     <color name="colorAccent">#FACC15</color>
+    <color name="splashBackground">#FAF8F5</color>
     <color name="ic_launcher_background">#DC2626</color>
 </resources>
 `;
 fs.writeFileSync(path.join(valuesDir, 'colors.xml'), colorsXml, 'utf8');
 
-const stylesPath = path.join(valuesDir, 'styles.xml');
-if (fs.existsSync(stylesPath)) {
-  let stylesXml = fs.readFileSync(stylesPath, 'utf8');
-  if (!stylesXml.includes('android:statusBarColor')) {
-    stylesXml = stylesXml.replace(
-      '<item name="android:background">@null</item>',
-      '<item name="android:background">@null</item>\n        <item name="android:statusBarColor">@color/colorPrimary</item>'
-    );
-    fs.writeFileSync(stylesPath, stylesXml, 'utf8');
-  }
-}
+const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
 
-// 3. Adaptive Icon Vector Drawables (Android 8+ exact match to assets/icon.svg)
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/splashBackground</item>
+        <item name="android:statusBarColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/splashBackground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:statusBarColor">@color/colorPrimary</item>
+    </style>
+</resources>
+`;
+fs.writeFileSync(path.join(valuesDir, 'styles.xml'), stylesXml, 'utf8');
+
+// 3. Adaptive Icon & Custom Theme-Matched Splash Screen Vector Drawables
 const drawableDir = path.join(RES_DIR, 'drawable');
 const anydpiDir = path.join(RES_DIR, 'mipmap-anydpi-v26');
 fs.mkdirSync(drawableDir, { recursive: true });
 fs.mkdirSync(anydpiDir, { recursive: true });
+
+// Remove legacy Capacitor white splash.png files so drawable/splash.xml takes full control (zero duplicate resource error)
+const splashDirs = [
+  'drawable',
+  'drawable-land-mdpi', 'drawable-land-hdpi', 'drawable-land-xhdpi', 'drawable-land-xxhdpi', 'drawable-land-xxxhdpi',
+  'drawable-port-mdpi', 'drawable-port-hdpi', 'drawable-port-xhdpi', 'drawable-port-xxhdpi', 'drawable-port-xxxhdpi'
+];
+for (const d of splashDirs) {
+  try { fs.unlinkSync(path.join(RES_DIR, d, 'splash.png')); } catch (e) {}
+}
+
+// Splash Screen center lightning logo (288dp viewport with centered 120dp badge safe for Android 12+ circular mask)
+const splashLogoXml = `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <path android:pathData="M110,84 H178 A26,26 0 0,1 204,110 V178 A26,26 0 0,1 178,204 H110 A26,26 0 0,1 84,178 V110 A26,26 0 0,1 110,84 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="144"
+                android:startY="84"
+                android:endX="144"
+                android:endY="204">
+                <item android:color="#DC2626" android:offset="0.0" />
+                <item android:color="#F97316" android:offset="0.55" />
+                <item android:color="#FACC15" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M144,104.6 A39.4,39.4 0 1,1 143.99,104.6 Z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M149.6,112.1 L123.4,147.8 L142.1,147.8 L138.4,175.9 L164.6,140.2 L145.9,140.2 Z" />
+</vector>
+`;
+fs.writeFileSync(path.join(drawableDir, 'ic_splash_logo.xml'), splashLogoXml, 'utf8');
+
+const splashLayerXml = `<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#FFF7ED"
+                android:centerColor="#FAF8F5"
+                android:endColor="#FAF8F5" />
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/ic_splash_logo"
+        android:gravity="center" />
+</layer-list>
+`;
+fs.writeFileSync(path.join(drawableDir, 'splash.xml'), splashLayerXml, 'utf8');
 
 const bgDrawableXml = `<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">

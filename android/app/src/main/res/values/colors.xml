@@ -3,5 +3,6 @@
     <color name="colorPrimary">#DC2626</color>
     <color name="colorPrimaryDark">#B91C1C</color>
     <color name="colorAccent">#FACC15</color>
+    <color name="splashBackground">#FAF8F5</color>
     <color name="ic_launcher_background">#DC2626</color>
 </resources>
