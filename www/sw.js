@@ -1,10 +1,11 @@
-const CACHE_NAME = 'snbt-go-pro-v22';
+const CACHE_NAME = 'snbt-go-pro-v23';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
   './assets/icon.svg',
+  './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './js/storage.js',

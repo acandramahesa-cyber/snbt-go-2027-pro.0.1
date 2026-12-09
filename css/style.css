@@ -79,6 +79,8 @@ html, body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overscroll-behavior-y: contain;
 }
 
@@ -121,7 +123,7 @@ html, body {
 .app-shell {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 16px 16px 186px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(186px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
 }
 
 .app-view {
@@ -1948,7 +1950,7 @@ html, body {
 /* Schedule */
 .scheduled-active-header {
   position: sticky;
-  top: 8px;
+  top: calc(8px + env(safe-area-inset-top, 0px));
   z-index: 40;
   background: #FFFFFF;
   border: 1.5px solid var(--orange-500);
@@ -2534,7 +2536,7 @@ html, body {
 
 .hud-toast {
   position: fixed;
-  top: 16px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 200;
@@ -4908,5 +4910,22 @@ html, body {
     background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* iOS Safari / iPhone PWA standalone safeguards (anti auto-zoom on input focus & smooth touch) */
+@supports (-webkit-touch-callout: none) {
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="password"],
+  input[type="url"],
+  input[type="email"],
+  select,
+  textarea,
+  .bento-input,
+  .bento-textarea,
+  .bento-select-sm {
+    font-size: 16px;
   }
 }
