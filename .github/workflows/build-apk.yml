@@ -42,19 +42,70 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Build APK (Debug)
+      - name: Cache Private Release Keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.snbtgo-keystore
+          key: snbt-go-release-keystore-v1
+          restore-keys: |
+            snbt-go-release-keystore-
+
+      - name: Prepare Release Signing Keystore
+        env:
+          SECRET_KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          SECRET_KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          mkdir -p ~/.snbtgo-keystore
+          KS_PATH="$HOME/.snbtgo-keystore/snbtgo-release.jks"
+          ENV_PATH="$HOME/.snbtgo-keystore/signing.env"
+
+          if [ -n "$SECRET_KS_B64" ] && [ -n "$SECRET_KS_PASS" ]; then
+            echo "$SECRET_KS_B64" | base64 --decode > "$KS_PATH"
+            ALIAS_NAME="${SECRET_KEY_ALIAS:-snbtgo_release}"
+            KS_PASS="$SECRET_KS_PASS"
+          elif [ -f "$KS_PATH" ] && [ -f "$ENV_PATH" ]; then
+            source "$ENV_PATH"
+          else
+            KS_PASS="$(openssl rand -hex 20)"
+            ALIAS_NAME="snbtgo_release"
+            keytool -genkeypair -v \
+              -keystore "$KS_PATH" \
+              -storetype PKCS12 \
+              -alias "$ALIAS_NAME" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -sigalg SHA256withRSA \
+              -validity 10000 \
+              -storepass "$KS_PASS" \
+              -keypass "$KS_PASS" \
+              -dname "CN=SNBT GO 2027 PRO, OU=Education, O=STEIR, L=Jakarta, ST=DKI Jakarta, C=ID"
+            printf 'KS_PASS=%s\nALIAS_NAME=%s\n' "$KS_PASS" "$ALIAS_NAME" > "$ENV_PATH"
+            chmod 600 "$KS_PATH" "$ENV_PATH"
+          fi
+
+          echo "::add-mask::$KS_PASS"
+          echo "ANDROID_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$ALIAS_NAME" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+
+      - name: Build Signed Release APK
         run: |
           cd android
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
         env:
           GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
-      - name: Rename output APK & Check Size
+      - name: Verify Release Signature & Rename Output APK
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk SNBT-GO-2027-PRO.apk
+          cp android/app/build/outputs/apk/release/app-release.apk SNBT-GO-2027-PRO.apk
           ls -lh SNBT-GO-2027-PRO.apk
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          "$APKSIGNER" verify --verbose --print-certs SNBT-GO-2027-PRO.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4

@@ -79,8 +79,27 @@ for (const d of splashDirs) {
   try { fs.unlinkSync(path.join(RES_DIR, d, 'splash.png')); } catch (e) {}
 }
 
-// Splash Screen center lightning logo (288dp viewport with centered 120dp badge safe for Android 12+ circular mask)
-const splashLogoXml = `<?xml version="1.0" encoding="utf-8"?>
+// Splash Screen center lightning logo: API 22-23 solid fallback in drawable/, API 24+ gradient in drawable-v24/
+const splashLogoBaseXml = `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M110,84 H178 A26,26 0 0,1 204,110 V178 A26,26 0 0,1 178,204 H110 A26,26 0 0,1 84,178 V110 A26,26 0 0,1 110,84 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M144,104.6 A39.4,39.4 0 1,1 143.99,104.6 Z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M149.6,112.1 L123.4,147.8 L142.1,147.8 L138.4,175.9 L164.6,140.2 L145.9,140.2 Z" />
+</vector>
+`;
+fs.writeFileSync(path.join(drawableDir, 'ic_splash_logo.xml'), splashLogoBaseXml, 'utf8');
+
+const splashLogoV24Xml = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="288dp"
@@ -109,7 +128,9 @@ const splashLogoXml = `<?xml version="1.0" encoding="utf-8"?>
         android:pathData="M149.6,112.1 L123.4,147.8 L142.1,147.8 L138.4,175.9 L164.6,140.2 L145.9,140.2 Z" />
 </vector>
 `;
-fs.writeFileSync(path.join(drawableDir, 'ic_splash_logo.xml'), splashLogoXml, 'utf8');
+const drawableV24SplashDir = path.join(RES_DIR, 'drawable-v24');
+fs.mkdirSync(drawableV24SplashDir, { recursive: true });
+fs.writeFileSync(path.join(drawableV24SplashDir, 'ic_splash_logo.xml'), splashLogoV24Xml, 'utf8');
 
 const splashLayerXml = `<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
